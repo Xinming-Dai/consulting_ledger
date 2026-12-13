@@ -1,0 +1,154 @@
+{
+  "new_challenges": [
+    {
+      "id": "XA-CLAIM-evidence_gap",
+      "target": "C-DESIGN-STA_TRUNC_SGD",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that a stabilized truncated SGD algorithm employing adaptive soft‑thresholding and stability selection is introduced. The only textual support is the sentence fragment in the abstract: \"we introduce a stabilized truncated stochastic gradient descent algorithm. We employ a soft‑thresholding scheme on the weight vector where the imposed shrinkage is adaptive to the amount of information…\" No algorithmic description, pseudocode, or empirical evidence is provided in the excerpt, and the claim is not proven elsewhere in the paper. Thus the evidence does not substantiate the full claim.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "abstract",
+          "note": "only a brief mention, no algorithmic detail"
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-scope_overreach",
+      "target": "C-EMPIRICAL-ADVANTAGE",
+      "attack": "scope_overreach",
+      "argument": "The claim states that the proposed algorithm \"compares favorably with the original truncated gradient SGD in prediction accuracy, achieving better sparsity and stability.\" The excerpt contains only the abstract sentence with no reference to any experimental results, datasets, or quantitative metrics. Therefore the claim overreaches the evidence provided, as it makes a general superiority statement without any supporting data.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "abstract",
+          "note": "no empirical results cited"
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-1",
+      "target": "C-DESIGN-INFORMATIVE_TRUNCATION",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the algorithm uses informative truncation that only discards features after sufficient evidence, improving sparsity. The source is listed as Section 3.1 with evidence: none. No figure, table, or proof is provided in the excerpt that demonstrates how informative truncation leads to increased sparsity or that it discards features only after sufficient evidence. The text merely describes the scheme and references Lemma 2 for bias reduction, but does not provide empirical or theoretical evidence of sparsity improvement.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Lemma 2",
+          "note": "Lemma 2 addresses bias reduction, not sparsity"
+        },
+        {
+          "type": "figure",
+          "ref": "Figure 1",
+          "note": "Figure 1 shows stability but not sparsity"
+        },
+        {
+          "type": "table",
+          "ref": "Table 2",
+          "note": "Table 2 relates to rejection rate, not sparsity"
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-ADAPTIVE_GRAVITY",
+      "target": "C-DESIGN-ADAPTIVE_GRAVITY",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the adaptive gravity scheme adjusts the base gravity g0 at each stage to meet a target rejection rate β using the supremum condition in Eq. (11), but the paper provides only the definition of g0 as a supremum without any justification, derivation, or experimental validation that this adjustment indeed achieves the target rejection rate. No figure, table, or proof is cited, so the evidence is missing.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "none",
+          "note": "The claim lists evidence: none"
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-REJECTION_RATE_ANNEALING_FUNCTION",
+      "target": "C-DESIGN-REJECTION_RATE_ANNEALING_FUNCTION",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that the annealing function φ in Eq. (12) monotonically decreases β as sparsity ds declines and that larger γ accelerates decay, yet the paper offers only the equation without any monotonicity proof, theoretical analysis, or empirical plot demonstrating this behavior. No supporting figure, table, or proof is provided, constituting an evidence gap.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "none",
+          "note": "The claim lists evidence: none"
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-ADAPTIVE_BURST_SIZE",
+      "target": "C-DESIGN-ADAPTIVE_BURST_SIZE",
+      "attack": "evidence_gap",
+      "argument": "The paper states that the burst size is updated via K_s = K_0 log(1/α)^{d_{s-1}}, but no proof, derivation, or empirical validation is provided. The cited evidence is only a reference to the text in Section 5, page 24, which merely repeats the formula without showing how it reduces erroneous truncation or facilitates convergence. Thus the claim is not supported by any proof or experiment.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Section 5, page 24",
+          "note": "Only the formula is presented; no supporting argument or experiment is given."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-ACCUMULATED_COUNTER",
+      "target": "C-DESIGN-ACCUMULATED_COUNTER_IMPROVEMENT",
+      "attack": "evidence_gap",
+      "argument": "The claim that accumulated counters κ_s and truncation indicators b_s improve selection probability for scarce features is asserted in the design section and supported only by a reference to Algorithm 4. No theoretical analysis, empirical study, or ablation is provided to demonstrate this improvement. Consequently the claim lacks evidence.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "Algorithm 4",
+          "note": "The algorithm uses κ_s and b_s but does not quantify their effect on selection probability."
+        }
+      ]
+    },
+    {
+      "id": "XA-evidence_gap-data_norm",
+      "target": "C-DESIGN-DATA_NORMALIZATION",
+      "attack": "evidence_gap",
+      "argument": "The claim that all datasets are normalized to variance 1 is asserted without any supporting evidence; the paper provides only a textual statement and no figure, table, or code snippet demonstrating the normalization step.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Section 6.2, paragraph 2",
+          "note": "Only a narrative description, no quantitative verification."
+        }
+      ]
+    },
+    {
+      "id": "XA-scope_overreach-empirical_setup",
+      "target": "C-EMPIRICAL-SETUP",
+      "attack": "scope_overreach",
+      "argument": "Figure 3 displays the feature‑selection fraction versus sparsity level only for the Dorothea dataset, yet the claim states that the experimental evaluation uses the Dorothea dataset (singular) – the wording “datasets” in the claim suggests a broader evaluation that is not shown in the provided evidence.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 3",
+          "note": "Illustrates results for a single dataset (Dorothea) rather than multiple datasets."
+        }
+      ]
+    },
+    {
+      "id": "XA-UNIFORM_SPARSITY_EVIDENCE_GAP",
+      "target": "C-EMPIRICAL-UNIFORM_SPARSITY_DISTRIBUTION",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the Dorothea dataset exhibits a uniform distribution of feature sparsity levels across the sample, yet the only cited source is Figure 3, p. 34, which merely shows the fraction of selected features per sparsity level for the truncated gradient algorithm and the proposed algorithm. The figure does not provide any statistical test, confidence intervals, or quantitative evidence that the distribution is uniform; it only suggests that the proposed algorithm does not prefer any density level. Thus the wording of the claim is stronger than what the figure supports.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 3, p. 34",
+          "note": "shows relative frequencies, not a uniformity test"
+        }
+      ]
+    }
+  ],
+  "missed_items": [],
+  "verified_ok": [
+    "C-DESIGN-COHENS_KAPPA_STABILITY",
+    "C-EMPIRICAL-STABILITY_MEASURE",
+    "C-EMPIRICAL-EXPERIMENT_SETUP",
+    "C-EMPIRICAL-INFORMATIVE_TRUNCATION_JUSTIFICATION",
+    "C-EMPIRICAL-BOUND_TELESCOPING_SUM"
+  ],
+  "disputed_resolutions": [],
+  "author_question_audit": []
+}

@@ -1,0 +1,56 @@
+{
+  "function": "informative_truncate",
+  "matched": 5,
+  "scored": 5,
+  "not_scored": 5,
+  "rtol": 1e-09,
+  "atol": 1e-12,
+  "frozen_at": "2026-12-13T13:15:36",
+  "cases": [
+    {
+      "id": "hand_example",
+      "result": "not scored",
+      "why": "the authors' code failed: NotImplementedError: authors' code has only uniform gravity (soft_truncate_operator2); no per-feature counter-proportional gravity exists in this commit"
+    },
+    {
+      "id": "zero_counters",
+      "result": "match"
+    },
+    {
+      "id": "overshoot_to_zero",
+      "result": "not scored",
+      "why": "the authors' code failed: NotImplementedError: authors' code has only uniform gravity (soft_truncate_operator2); no per-feature counter-proportional gravity exists in this commit"
+    },
+    {
+      "id": "negative_weights",
+      "result": "not scored",
+      "why": "the authors' code failed: NotImplementedError: authors' code has only uniform gravity (soft_truncate_operator2); no per-feature counter-proportional gravity exists in this commit"
+    },
+    {
+      "id": "exact_threshold",
+      "result": "match"
+    },
+    {
+      "id": "uniform_counters_K",
+      "result": "match"
+    },
+    {
+      "id": "g0_zero",
+      "result": "match"
+    },
+    {
+      "id": "zero_weight_with_counter",
+      "result": "match"
+    },
+    {
+      "id": "random_d50",
+      "result": "not scored",
+      "why": "the authors' code failed: NotImplementedError: authors' code has only uniform gravity (soft_truncate_operator2); no per-feature counter-proportional gravity exists in this commit"
+    },
+    {
+      "id": "random_d200_sparse",
+      "result": "not scored",
+      "why": "the authors' code failed: NotImplementedError: authors' code has only uniform gravity (soft_truncate_operator2); no per-feature counter-proportional gravity exists in this commit"
+    }
+  ]
+}

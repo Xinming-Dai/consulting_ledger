@@ -1,0 +1,6 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+.Rhistory
+mia/my-reproduction/dexter-run/*-rerun.csv
+audrey/**/__pycache__/

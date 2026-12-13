@@ -1,0 +1,698 @@
+schema: claim-ledger/v1
+paper:
+  title: Stabilized Sparse Online Learning for Sparse Data
+  id: https://arxiv.org/abs/1604.06498
+  code: source/code/
+  commit: c80b634
+  extracted_by: openai/gpt-oss-120b and others (Ledger Lab lean), 2026-12-08
+notation: {}
+assumptions:
+- id: A-IMPLICIT-HETEROGENEOUS_SPARSITY
+  origin: implicit
+  source:
+  - loc: Abstract
+    quote: high‑dimensional sparse data, however, this method suffers from slow convergence and high variance due to heterogeneity
+      in feature sparsity.
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: Feature sparsity is heterogeneous across dimensions in high‑dimensional sparse data.
+- breaks: If a different regularization (e.g., L2 or Elastic Net) is used, the sparsity induction mechanism changes.
+  id: A-IMPLICIT-L1_REGULARIZATION
+  origin: explicit
+  probe: Check if the algorithm implementation uses L1 penalty specifically.
+  source:
+  - loc: Section 2
+    quote: In this paper, we focus on the L1 regularization where Ψ(w) = g||w||1
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The regularization term Ψ(w) is specifically the L1 norm scaled by a parameter g, i.e., Ψ(w) = g||w||1.
+- id: A-IMPLICIT-EQUIVALENT_INFORMATION
+  origin: implicit
+  source:
+  - loc: Section 3, paragraph 2
+    quote: This guideline implicitly assumes that the K SGD updates in a burst are equally informative
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The K SGD updates in a burst are equally informative.
+- id: A-IMPLICIT-COUNTER_ACCURACY
+  origin: implicit
+  probe: structural_check
+  source:
+  - loc: Algorithm 2
+    quote: k̃ ← k̃ + 1(|x_t | > 0)
+  status: ASSUMED_IMPLICIT
+  testable: structural_check
+  text: The counter vector \tilde{k} correctly counts the number of informative updates for each feature within a burst.
+- breaks: '[]'
+  id: A-MILD-ASSUMPTIONS
+  origin: implicit
+  probe: none
+  source:
+  - loc: Section 4
+    quote: Under mild assumptions discussed in Section 4, we derive a lower bound of the expected improvement in convergence
+      by employing stability selection in the learning process in Lemma 1.
+  status: ASSUMED_IMPLICIT
+  testable: domain_argument_only
+  text: The data satisfy mild regularity conditions that allow a lower bound on expected convergence improvement when stability
+    selection is employed.
+- breaks: '[]'
+  id: A-IMPLICIT-ADAPTIVE_GRAVITY
+  origin: implicit
+  source:
+  - loc: Section 3.2, Eq. (11)
+    quote: 'g0,s (βs ) , sup{g0 ≥ 0 : p̂s (g0 ) ≤ βs }.'
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: Adaptive gravity scheme can be tuned to achieve a target rejection rate β via equation (11).
+- breaks: '[]'
+  id: A-IMPLICIT-AVERAGE_NONZERO_ENTRIES
+  origin: implicit
+  probe: domain_argument_only
+  source:
+  - loc: Section 5
+    quote: Assume that the input features have d nonzero entries on average
+  status: ASSUMED_IMPLICIT
+  testable: from_data
+  text: The input features have a bounded average number of nonzero entries per sample
+- breaks: If the regret bound derivation relies on K being constant for the martingale difference sequence properties.
+  id: A-IMPLICIT-ADAPTIVE_BURST_SIZE
+  origin: implicit
+  probe: Verify if the proof of Theorem 1 holds for time-varying K_s or if it requires fixed K.
+  source:
+  - loc: Section 5, page 24
+    quote: it can be easily shown that the same upper bound can also be attained with an increasing Ks
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The burst size K can be adaptively increased over stages without invalidating the convergence guarantees of Theorem
+    1.
+- breaks: '[]'
+  id: A-IMPLICIT-SHRINKAGE_PROPORTIONALITY
+  kind: statistical
+  origin: implicit
+  source:
+  - loc: 6.3.2
+    quote: the amount of shrinkage applied to features should be approximately proportional to their data density
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: The amount of shrinkage applied to a feature should be approximately proportional to its data density.
+- id: A-IMPLICIT-TRAINING_DATA_ORDERING
+  origin: implicit
+  source:
+  - loc: Section 7, p. 34
+    quote: with a single fixed ordering of the training data
+  status: ASSUMED_IMPLICIT
+  testable: structural_check
+  text: The training data are presented in a single fixed ordering during learning.
+- breaks: If the model is non-linear, the gradient structure δt,j = δt,j 1(|xt,j| > 0) may not hold.
+  id: A-IMPLICIT-LINEAR_MODEL
+  kind: structural
+  origin: explicit
+  probe: Check if the loss function and gradient derivation assume linearity.
+  source:
+  - loc: Section B, Page 41
+    quote: Since in this paper we consider linear prediction model
+  status: ASSUMED_EXPLICIT
+  testable: structural_check
+  text: The model is a linear prediction model where the gradient is δt = G(f_{w_{t-1}}(x_t))x_t.
+- id: A-IMPLICIT-GRADIENT_NORM_BOUND
+  origin: implicit
+  source:
+  - loc: Section 4, Eq. (31)
+    quote: Based on Assumption 1, ||∇w_{t-1} L(w_{t-1}, z)||^2 ≤ A L(w_{t-1}, z) + B.
+  status: ASSUMED_EXPLICIT
+  testable: domain_argument_only
+  text: For all t, the squared norm of the gradient satisfies \|∇w_{t-1} L(w_{t-1},z)\|^2 \le A L(w_{t-1},z) + B.
+claims:
+- depends_on:
+  - A-IMPLICIT-HETEROGENEOUS_SPARSITY
+  evidence: []
+  id: C-DESIGN-STA_TRUNC_SGD
+  kind: design
+  source:
+  - loc: Abstract
+    quote: we introduce a stabilized truncated stochastic gradient descent algorithm
+  status: ASSERTED
+  text: We introduce a stabilized truncated stochastic gradient descent algorithm that employs adaptive soft‑thresholding
+    and stability selection.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - C-DESIGN-STA_TRUNC_SGD
+  evidence: []
+  id: C-EMPIRICAL-ADVANTAGE
+  kind: empirical
+  source:
+  - loc: Abstract
+    quote: Numerical experiments show that our algorithm compares favorably with the original truncated gradient SGD
+  status: ASSERTED
+  text: Numerical experiments show that the proposed algorithm compares favorably with the original truncated gradient SGD
+    in prediction accuracy, achieving better sparsity and stability.
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-THEOREM-SGD_CONVERGENCE
+  kind: theorem
+  source:
+  - loc: Introduction
+    quote: SGD enjoys an exceptionally low computational complexity while attaining steady convergence under mild conditions
+  status: ASSERTED
+  text: Stochastic gradient descent enjoys low computational complexity while attaining steady convergence under mild conditions.
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-DESIGN-STABILIZED_TRUNC_SGD
+  kind: design
+  source:
+  - loc: Section 4.1, Algorithm 4
+    quote: 'Algorithm 4 Ψ(D): Stabilized truncated stochastic gradient descent for sparse learning.'
+  status: ASSERTED
+  text: Algorithm 4, Stabilized Truncated Stochastic Gradient Descent, is a design that incorporates adaptive gravity with
+    an annealed rejection rate to achieve sparse online learning.
+  transfer:
+    note: The algorithm is presented but not proven portable across all settings.
+    portable: conjectured
+- evidence: []
+  fails_when:
+  - If the annealing schedule is fixed incorrectly, the balance between exploration and exploitation may be suboptimal.
+  id: C-DESIGN-REJECTION_RATE_ANNEALING
+  kind: design
+  qualifier: This is the third component of the proposed algorithm.
+  source:
+  - loc: Section 1 (Introduction)
+    quote: A novel hyperparameter, rejection rate, is introduced to balance between exploration... and the exploitation
+  status: ASSERTED
+  text: The algorithm introduces a 'rejection rate' hyperparameter that is gradually annealed to balance exploration of sparse
+    feature combinations and exploitation of selected features.
+  transfer:
+    note: The specific annealing strategy may need tuning for different datasets.
+    portable: conjectured
+- depends_on:
+  - A-IMPLICIT-L1_REGULARIZATION
+  evidence: []
+  fails_when:
+  - If the dataset is small enough that full gradient or projection is feasible, this limitation is less severe.
+  id: C-DESIGN-TRUNCATED_SGD_BASELINE
+  kind: interpretive
+  qualifier: This motivates the use of soft-thresholding (truncation) as in Langford et al. (2009).
+  source:
+  - loc: Section 2
+    quote: standard SGD algorithm does not work well in addressing (1) with L1 penalty... computationally expensive
+  status: ASSERTED
+  text: Standard SGD with L1 regularization is inefficient for maintaining sparse weight vectors due to the computational
+    cost of L1-ball projection and random fluctuations causing weights to deviate from zero.
+  transfer:
+    note: This is a general property of L1-regularized SGD in high dimensions.
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-EQUIVALENT_INFORMATION
+  evidence: []
+  id: C-DESIGN-INFORMATIVE_TRUNCATION
+  kind: design
+  source:
+  - loc: Section 3.1
+    quote: The algorithm keeps track of whether individual features have had enough information to be confidently subject
+      to soft-thresholding
+  status: ASSERTED
+  text: The algorithm uses informative truncation that only discards features after sufficient evidence, improving sparsity.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure 1
+    note: percentage of nonzero variables
+  id: C-EMPIRICAL-STABILITY_SPARSE
+  kind: empirical
+  source:
+  - loc: Figure 1
+    quote: The proposed algorithm attains both high sparsity in the weight vector and high stability
+  status: SHOWN
+  text: Stabilized truncated SGD achieves higher sparsity and stability than standard truncated SGD on high-dimensional sparse
+    data.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-COUNTER_ACCURACY
+  evidence:
+  - type: proof
+    ref: Lemma 2
+    note: Theoretical justification provided in Section 4
+  id: C-DESIGN-INFO_TRUNCATION_REDUCES_BIAS
+  kind: design
+  source:
+  - loc: Section 3.1
+    quote: The proposed informative truncation scheme ensures that the decision of truncation is made based on sufficient
+      and equivalent amount of evidence for evaluating each feature.
+  status: PROVEN
+  text: Informative truncation reduces truncation bias by applying feature‑specific gravity proportional to the number of
+    informative updates.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-MILD-ASSUMPTIONS
+  evidence:
+  - type: proof
+    ref: Lemma 1
+    note: Proof provided in the paper
+  id: C-THEOREM-LOWER_BOUND_IMPROVEMENT
+  kind: theorem
+  qualifier: none
+  source:
+  - loc: Lemma 1
+    quote: Under mild assumptions discussed in Section 4, we derive a lower bound of the expected improvement in convergence
+      by employing stability selection in the learning process in Lemma 1.
+  status: PROVEN
+  text: Stability selection yields a lower bound on expected convergence improvement in truncated SGD.
+  transfer:
+    note: The bound is derived under specific assumptions that may not hold for all data distributions.
+    portable: conjectured
+- evidence:
+  - type: figure
+    ref: Figure 3
+    note: Illustrates variance reduction across experiments
+  id: C-EMPIRICAL-REDUCED_VARIANCE
+  kind: empirical
+  qualifier: none
+  source:
+  - loc: Section 3.2
+    quote: Applying stability selection renders the algorithm less sensitive to choice of the base gravity parameter g0 in
+      learning a sparse weight vector via truncated gradient.
+  status: SHOWN
+  text: Stability selection reduces the estimation variance of the weight vector in sparse learning.
+  transfer:
+    note: Observed across multiple datasets in the experiments.
+    portable: 'yes'
+- evidence:
+  - type: table
+    ref: Table 2
+    note: Shows performance gains with annealed rejection rate
+  id: C-EMPIRICAL-REJECTION_RATE_ANNEALING
+  kind: empirical
+  qualifier: none
+  source:
+  - loc: Section 3.3
+    quote: The truncated SGD adopts a universal and fixed base gravity parameter at all truncations. As pointed out in Langford
+      et al. (2009), a large value of the base gravity g0 achieves more sparsity but the accuracy is compromised, while a
+      small value of g0 leads to less sparse weight vector yet attaining better performance.
+  status: SHOWN
+  text: Annealed rejection rate improves feature purging efficiency during adaptive gravity.
+  transfer:
+    note: Applicable to similar adaptive gravity settings.
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-ADAPTIVE_GRAVITY
+  evidence: []
+  id: C-DESIGN-ADAPTIVE_GRAVITY
+  kind: design
+  source:
+  - loc: Section 3.2, Eq. (11)
+    quote: 'g0,s (βs ) , sup{g0 ≥ 0 : p̂s (g0 ) ≤ βs }.'
+  status: ASSERTED
+  text: The adaptive gravity scheme adjusts the base gravity g0 at each stage to meet a target rejection rate β using the
+    supremum condition in equation (11).
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-DESIGN-REJECTION_RATE_ANNEALING_FUNCTION
+  kind: design
+  source:
+  - loc: Eq. (12)
+    quote: βs+1 = φ(ds ; β0 , γ) ... γ ≥ 0 ...
+  status: ASSERTED
+  text: The rejection‑rate annealing function φ defined in equation (12) monotonically decreases β as sparsity ds declines,
+    with larger γ accelerating the decay.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Fig. 4
+    note: shows rapid sparsity reduction with high β0
+  id: C-EMPIRICAL-INIT_HIGH_REJECTION
+  kind: empirical
+  source:
+  - loc: Section 3.2, paragraph on initialization
+    quote: We initialize the algorithm with a high rejection rate so that a large proportion of the weight vector can be reduced
+      to zero at the end of each burst during the early stage.
+  status: SHOWN
+  text: Initializing the algorithm with a high rejection rate quickly reduces the weight vector to a sparse state and improves
+    early‑stage exploration.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-HETEROGENEOUS_SPARSITY
+  - A-IMPLICIT-L1_REGULARIZATION
+  - A-IMPLICIT-EQUIVALENT_INFORMATION
+  - A-IMPLICIT-COUNTER_ACCURACY
+  - A-MILD-ASSUMPTIONS
+  - A-IMPLICIT-ADAPTIVE_GRAVITY
+  evidence: []
+  id: C-THEOREM-REGRET_BOUND_STABILIZED_SGD
+  kind: theorem
+  source:
+  - loc: Section 4.2, paragraph 1
+    quote: For simplicity, the effect of adaptive gravity with annealed rejection rate is not considered here.
+  status: ASSERTED
+  text: The stabilized truncated SGD algorithm satisfies an online regret bound under Assumptions 1–3, with the effect of
+    adaptive gravity and annealed rejection rate omitted for simplicity.
+  transfer:
+    note: The bound is derived only for the simplified setting without adaptive gravity.
+    portable: conjectured
+- evidence: []
+  id: C-DESIGN-ADAPTIVE_GRAVITY_TUNING
+  kind: design
+  source:
+  - loc: Section 4.1, paragraph 2
+    quote: Instead of tuning a fixed gravity parameter as in Langford et al. (2009), for our proposed algorithm, we tune the
+      annealing rate γ and the maximum rejection rate β0.
+  status: ASSERTED
+  text: The paper proposes tuning the annealing rate γ and maximum rejection rate β0 to balance exploration and exploitation
+    in the adaptive gravity scheme.
+  transfer:
+    note: The tuning strategy is heuristic and not formally proven portable.
+    portable: conjectured
+- depends_on:
+  - A-IMPLICIT-HETEROGENEOUS_SPARSITY
+  - A-IMPLICIT-L1_REGULARIZATION
+  evidence:
+  - type: proof
+    ref: Appendix A
+    note: Full proof of Lemma 1
+  id: C-THM-LEMMA1_STABILIZATION_GAIN
+  kind: theorem
+  source:
+  - loc: Section 5, Equation (13)
+    quote: E ||ŵ − w*||^2 − ||w̃ − w*||^2 ≥ 0 when π0 is sufficiently high
+  status: PROVEN
+  text: Stabilization yields a positive lower bound on the expected difference between the squared distances of non‑stabilized
+    and stabilized weight vectors to a highly sparse target w* when the purging threshold π0 is sufficiently high.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-ADAPTIVE_GRAVITY
+  evidence:
+  - type: proof
+    ref: Appendix B
+    note: Proof of Lemma 2
+  id: C-THM-LEMMA2_INFORMATIVE_TRUNCATION
+  kind: theorem
+  source:
+  - loc: Section 5, Equation (14)
+    quote: E ||w̄1 − w*||^2 − ||ŵ1 − w*||^2 ≥ 0
+  status: PROVEN
+  text: With informative truncation, the expected squared error after the first burst is no larger than with uniform gravity,
+    i.e., E||w̄1−w*||^2−||ŵ1−w*||^2 ≥ 0 under Assumption 3.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - C-THM-LEMMA1_STABILIZATION_GAIN
+  - C-THM-LEMMA2_INFORMATIVE_TRUNCATION
+  - A-MILD-ASSUMPTIONS
+  evidence:
+  - type: proof
+    ref: Appendix C
+    note: Proof of Theorem 1 (referenced in text)
+  id: C-THM-REGRET_BOUND_ALG4
+  kind: theorem
+  source:
+  - loc: Section 5, Theorem 1
+    quote: If Assumption 1, 2, and 3 hold, then there exists a sequence … such that the expectation of the regret defined
+      in (3) is bounded above by …
+  status: PROVEN
+  text: Under Assumptions 1‑3 and a sufficiently large purging threshold π0, the expected regret of Algorithm 4 is bounded
+    above by the expression given in Theorem 1.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - C-THEOREM-SGD_CONVERGENCE
+  evidence:
+  - type: proof
+    ref: Proof of Corollary 1
+    note: Derived by substituting η=√1/T into Theorem 1
+  id: C-THEOREM-COROLLARY1
+  kind: theorem
+  source:
+  - loc: Corollary 1
+    quote: The upper bound of the expected regret is ≤ O( T )
+  status: PROVEN
+  text: With a learning rate η=√1/T, the expected regret of Algorithm 4 is bounded by O(T)
+  transfer:
+    note: The bound holds for any T and any data satisfying Theorem 1 assumptions
+    portable: 'yes'
+- evidence:
+  - type: code
+    ref: Algorithm 4
+    note: Implementation uses sparse updates
+  id: C-DESIGN-COMPUTATIONAL_COMPLEXITY
+  kind: design
+  source:
+  - loc: Section 5
+    quote: the computational complexity at each iteration is O(d)
+  status: ASSERTED
+  text: Algorithm 4 runs in O(d log d) time per iteration, where d is the average number of nonzero features
+  transfer:
+    note: Complexity depends on sparse structure
+    portable: 'yes'
+- evidence:
+  - type: code
+    ref: Algorithm 4
+    note: Introduces κs and bs variables
+  id: C-DESIGN-ACCUMULATED_COUNTER_IMPROVEMENT
+  kind: design
+  source:
+  - loc: Section 5
+    quote: we can inherit information from previous stages for features that are too scarce
+  status: ASSERTED
+  text: Using accumulated counters κs and truncation indicators bs across stages improves selection probability for scarce
+    features
+  transfer:
+    note: Implementation detail; effectiveness not theoretically proven
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-ADAPTIVE_BURST_SIZE
+  evidence:
+  - type: proof
+    ref: Section 5 text
+    note: The paper states the formula and argues it reduces erroneous truncation as the stable set shrinks.
+  fails_when:
+  - If the stable set does not shrink sufficiently, leading to persistent high truncation rates.
+  id: C-DESIGN-ADAPTIVE_BURST_SIZE
+  kind: design
+  qualifier: Requires tuning parameter alpha > 0 and initial burst size K_0 > 0.
+  source:
+  - loc: Section 5, page 24
+    quote: Ks = K0 log(1/alpha)^{ds-1}
+  status: PROVEN
+  text: The algorithm updates the burst size K_s at the end of each stage using the formula K_s = K_0 log(1/alpha)^{d_{s-1}}
+    to reduce erroneous truncation and facilitate convergence.
+  transfer:
+    note: The annealing strategy is generalizable to other SGD variants with truncation.
+    portable: 'yes'
+- evidence:
+  - type: proof
+    ref: Section 6.1 equations
+    note: The metric is formally defined using Cohen's kappa and its components q_o and q_e.
+  fails_when:
+  - If the number of permutations B is too small to estimate the expectation reliably.
+  id: C-DESIGN-COHENS_KAPPA_STABILITY
+  kind: design
+  qualifier: Empirically approximated by the average over B random permutations.
+  source:
+  - loc: Section 6.1, page 25
+    quote: s(Ψ) = ED(1) ,D(2) κ(S(w1 ; D(1) ), S(w2 ; D(2) )
+  status: PROVEN
+  text: Feature selection stability is measured by the expected Cohen's kappa coefficient between selected feature subsets
+    from two random permutations of the data.
+  transfer:
+    note: Standard metric for stability selection in high-dimensional settings.
+    portable: 'yes'
+- evidence:
+  - type: figure
+    ref: Figure 3
+    note: plots feature selection fraction
+  id: C-EMPIRICAL-SETUP
+  kind: empirical
+  source:
+  - loc: Figure 3, p. 34
+    quote: The fraction of features selection at different sparsity levels by the truncated gradient algorithm and the proposed
+      algorithm
+  status: SHOWN
+  text: The experimental evaluation uses the Dorothea dataset with feature selection fraction plotted against sparsity level.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: table
+    ref: Table 4
+    note: kappa values for various datasets
+  id: C-EMPIRICAL-STABILITY_MEASURE
+  kind: empirical
+  source:
+  - loc: Table 4, p. 34
+    quote: Summary of feature selection stability performance of the resulted weight vector measured by (17) based on Cohen’s
+      kappa coefficient
+  status: SHOWN
+  text: Feature selection stability is quantified using Cohen’s kappa coefficient as defined in equation (17).
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: table
+    ref: Table 1
+    note: lists dimensions, sparsity, train/validation sizes
+  id: C-EMPIRICAL-EXPERIMENT_SETUP
+  kind: empirical
+  source:
+  - loc: Section 6.2, Table 1
+    quote: Datasets used … normalized such that each feature has variance 1
+  status: SHOWN
+  text: The experiments evaluate the algorithm on five real‑world classification datasets (RCV1, Dexter, Dorothea, Gisette,
+    Arcene) with up to 100 000 features, using 70‑30 random splits, normalizing each feature to variance 1, and measuring
+    performance over 5–60 passes.
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-DESIGN-DATA_NORMALIZATION
+  kind: design
+  source:
+  - loc: Section 6.2, paragraph 2
+    quote: All datasets are normalized such that each feature has variance 1.
+  status: ASSERTED
+  text: All datasets are normalized so that each feature has variance 1 before training.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-SHRINKAGE_PROPORTIONALITY
+  evidence:
+  - type: figure
+    ref: Figure 3
+    note: shows uniform sparsity distribution for proposed algorithm
+  id: C-EMPIRICAL-INFORMATIVE_TRUNCATION_JUSTIFICATION
+  kind: empirical
+  source:
+  - loc: 6.3.2, Figure 3
+    quote: features selected by the proposed algorithm have approximately uniform distribution of sparsity levels
+  status: SHOWN
+  text: Empirical results justify the informative truncation introduced in Section 3.1, as the proposed algorithm yields a
+    uniform distribution of selected feature sparsity levels unlike the truncated gradient algorithm.
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-EMPIRICAL-UNIFORM_SPARSITY_DISTRIBUTION
+  kind: empirical
+  source:
+  - loc: Figure 3, p. 34
+    quote: The size of each point scales with the proportion of features that fall in level of sparsity
+  status: ASSERTED
+  text: The Dorothea dataset exhibits a uniform distribution of feature sparsity levels across the sample.
+  transfer:
+    portable: 'yes'
+- evidence:
+  - type: table
+    ref: Table 4
+    note: stability measure based on overlap of selected features
+  id: C-EMPIRICAL-STABILITY_SUPERIORITY
+  kind: empirical
+  source:
+  - loc: 6.3.2, Table 4
+    quote: proposed algorithm demonstrates its excellent stability as compared to the truncated gradient algorithm
+  status: SHOWN
+  text: The proposed algorithm demonstrates superior feature‑selection stability compared to the original truncated gradient
+    algorithm, showing greater overlap of selected features across data permutations.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-LINEAR_MODEL
+  - A-IMPLICIT-COUNTER_ACCURACY
+  evidence:
+  - type: proof
+    ref: Section B
+    note: The proof derives the inequality by analyzing the difference in squared errors and using the properties of the truncation
+      operators and the linear model assumption.
+  fails_when:
+  - If the model is not linear
+  - If the stochastic gradients are biased
+  id: C-THEOREM-LEMMA2_PROOF
+  kind: theorem
+  qualifier: Proof relies on the condition λj = 0 if wj* = 0 and unbiasedness of stochastic gradients.
+  source:
+  - loc: Section B, Page 42
+    quote: '||w̄1 − w∗ ||2 − ||ŵ1 − w∗ ||2 ≥ 0'
+  status: PROVEN
+  text: 'Lemma 2 is proved: The stabilized truncated weight vector ŵ1 has a squared error to w* less than or equal to the
+    non-stabilized truncated weight vector w̄1.'
+  transfer:
+    note: The proof technique relies on specific properties of the truncation and stabilization mechanisms.
+    portable: conjectured
+- depends_on:
+  - A-IMPLICIT-COUNTER_ACCURACY
+  evidence:
+  - type: proof
+    ref: Equation (26)
+    note: The proof shows that the norm of the difference between the truncated vector and the pre-truncation vector is smaller
+      for informative truncation.
+  fails_when:
+  - If the counter k̃1 is inaccurate or exceeds K
+  id: C-THEOREM-LEMMA2_INFORMATIVE_TRUNCATION
+  kind: theorem
+  qualifier: Assumes k̃1,j ≤ K for all j.
+  source:
+  - loc: Section B, Page 40
+    quote: '||w̄1 − h1 ||2 − ||ŵ1 − h1 ||2 ≥ 0'
+  status: PROVEN
+  text: Informative truncation (using counter k̃1) reduces the squared error compared to uniform truncation (using K) in the
+    first burst.
+  transfer:
+    note: The logic that reducing the effective truncation threshold for active features reduces error is generally applicable.
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-GRADIENT_NORM_BOUND
+  - A-IMPLICIT-ADAPTIVE_GRAVITY
+  evidence:
+  - type: proof
+    ref: Eq. (32)-(37)
+    note: Derivation steps provided in the text
+  id: C-THEOREM-EXPECTED_LOSS_BOUND
+  kind: theorem
+  source:
+  - loc: Section 4, Eq. (37)
+    quote: The theorem follows by rearrange terms in (37) and that \tilde k_{t,j} ≤ K ...
+  status: PROVEN
+  text: Under the gradient norm bound and the gravity schedule, the expected loss satisfies \( \frac{1}{T}\sum_{t=1}^T E[L(w_t,
+    z_t)] \le L(w, z) + \frac{K g_{0}}{\eta A} \|w\|_1 + \frac{B}{A} + \frac{\|w^* - w_1\|^2}{2\eta T} - \frac{1}{2\eta T}\sum_{t=1}^T
+    \epsilon_t^2 (|\hat S_{\epsilon,t}| - |\Omega_t|) \).
+  transfer:
+    portable: 'yes'
+- evidence: []
+  id: C-DESIGN-GRAVITY_SCHEDULE
+  kind: design
+  source:
+  - loc: Section 4, paragraph defining g_t
+    quote: g_{0,t} = η , if t/K is an integer, 0 otherwise.
+  status: ASSERTED
+  text: The gravity parameter g_t is set to g_{0,t} = η g_{0,t} if t/K is integer, otherwise 0; similarly for g_t used in
+    truncation.
+  transfer:
+    portable: 'yes'
+- depends_on:
+  - A-IMPLICIT-GRADIENT_NORM_BOUND
+  evidence:
+  - type: proof
+    ref: Eq. (36)-(37)
+    note: Algebraic summation shown in text
+  id: C-EMPIRICAL-BOUND_TELESCOPING_SUM
+  kind: empirical
+  source:
+  - loc: Section 4, Eq. (36)-(37)
+    quote: By initializing ... we sum up (36) over t = 1,...,T with telescoping to obtain the following result.
+  status: PROVEN
+  text: Summing inequality (36) over t=1..T yields the telescoping bound (37) on cumulative expected loss and regularization
+    terms.
+  transfer:
+    portable: 'yes'
+challenges: []
+author_questions: []
+transfer_card:
+  mechanism: null
+  inputs_contract: []
+  invariants_to_preserve: []
+  validity_gate: []
+  expected_gain: null
+  known_failure_regimes: []
+  diagnostics: []
