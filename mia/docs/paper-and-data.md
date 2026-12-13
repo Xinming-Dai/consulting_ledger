@@ -2,17 +2,28 @@
 
 ## Project option and suitability
 
-This is Option II: **Build a claim ledger for a new paper.** The selected paper is Ma and Zheng (2016), *Stabilized Sparse Online Learning for Sparse Data*. It is a methods paper on sparse online classification. It is suitable for a rigor-and-reproducibility project because it provides a public paper, released R code, a bundled Dexter dataset, a concrete example script, mathematical method claims, and empirical claims that can be tested separately.
+This project uses Option II: **Build a claim ledger for a new paper**.
 
-The paper is not a trivial example: it contains substantial theory and the released code is research code rather than a polished package. That is a productive feature for this assignment because it allows the project to test whether an AI-generated ledger accurately connects paper claims, executable code, and observed results.
+The paper is Ma and Zheng (2016), *Stabilized Sparse Online Learning for Sparse Data*. It describes a method for sparse online classification.
 
-The paper was suggested in the assignment context. A teammate is independently exploring the same paper with a different AI workflow, which may support a later comparison; no such comparison is claimed in this repository unless added with evidence.
+The paper is suitable for this project for four reasons:
+
+- It is public.
+- The authors released R code and a Dexter data file.
+- The release includes an example script.
+- The paper makes method, theory, and experiment claims that the project can check separately.
+
+The paper includes substantial theory. The code is research code, not a maintained software package. These facts help this project test whether an AI-generated ledger connects paper claims, code, and results correctly.
+
+The assignment suggested this paper. Audrey also studies this paper with a different AI workflow. This repository does not report a comparison until it adds evidence for that comparison.
 
 ## Method under study
 
-Stabilized truncated SGD is a sparse online learning method. It extends truncated SGD with stability selection, adaptive rejection/gravity, and a paper-level “informative truncation” idea that aims to shrink a feature in proportion to the amount of evidence accumulated for it.
+Stabilized truncated SGD is a sparse online learning method. It adds stability selection and adaptive rejection or gravity to truncated SGD.
 
-The primary empirical question here is whether the released Dexter example preserves the paper's qualitative ordering: stabilized truncated SGD should be sparse and should perform competitively against standard SGD and truncated gradient.
+The paper describes informative truncation. This rule shrinks each feature in proportion to evidence for that feature.
+
+The main experiment checks the paper's qualitative ordering. Stabilized truncated SGD should produce a sparse model and compare well with standard SGD and truncated gradient.
 
 ## Sources and identities
 
@@ -23,4 +34,4 @@ The primary empirical question here is whether the released Dexter example prese
 | Dataset | `mia/my-reproduction/authors-code/data/dat_dexter_scale.RData` from the bundled release |
 | Ledger source metadata | `source.json` |
 
-The supplied Dexter file has 7,751 features according to the reproduction report. This differs from the 20,000-feature Dexter entry reported in the paper's table, so this project does not claim a like-for-like numerical reproduction.
+The reproduction report identifies 7,751 features in the supplied Dexter file. The paper's table lists 20,000 Dexter features. Therefore, this project does not claim a like-for-like numerical reproduction.
