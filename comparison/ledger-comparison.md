@@ -21,7 +21,7 @@ Each row is a subset of the one above it. The percentages differ because the led
 
 Two pairs illustrate the judgment involved. For instance, “lower variance” is more specific than “higher stability,” and a lower bound on improvement is more specific than a general improvement claim. Reclassifying just those two pairs as related reduces the close count to **12 of 43 and 12 of 37**. The broader count stays at 28. A single entry can also split into several in the other file. An unpaired entry therefore need not represent a missing idea.
 
-## What repeats reliably in these two files?
+<!-- ## What repeats reliably in these two files?
 
 Both describe a method that reduces small weights toward zero, tracks which features remain useful and changes how aggressively it removes them. Both identify the five classification datasets and report that the selected features are more consistent when the training order changes. The latter claim holds up well. In the paper’s [Table 4](https://arxiv.org/pdf/1604.06498v3#page=34), the proposed method scores higher in nine of ten comparisons and ties in one.
 
@@ -37,7 +37,7 @@ The overall mix of labels also looks similar. These are the ledgers’ own judgm
 
 The supporting references also differ. Six close pairs have nonempty `evidence` lists in both files, five have them only in Mia’s and three have none in either file. Five of the six cite the same numbered figure, table or lemma. An empty `evidence` list can still have a quotation in the separate `source` field.
 
-The two files also connect claims to different supporting conditions. Among the 14 close pairs, seven have a `depends_on` link in only one ledger. For example, your Theorem 1 entry (line 482) points to four assumptions. Mia’s corresponding entry (line 413) points to two lemmas and a general assumption about regularity. A reader following the links would check different prerequisites.
+The two files also connect claims to different supporting conditions. Among the 14 close pairs, seven have a `depends_on` link in only one ledger. For example, your Theorem 1 entry (line 482) points to four assumptions. Mia’s corresponding entry (line 413) points to two lemmas and a general assumption about regularity. A reader following the links would check different prerequisites. -->
 
 ## Differences that change a reproduction
 
