@@ -1,7 +1,8 @@
 # Mia and Audrey: comparison plan
 
-## Paper that were used for accessing the ledger
-We chose this paper because the course instructor is familiar with the study. We also felt that it offers a good balance between theoretical complexity and reproducibility, as the code is publicly available and the paper is relatively short. Therefore, we are less concerned about exhausting our token budget.
+## Step 1: Selecting a paper
+
+We chose the paper Stabilized Sparse Online Learning for Sparse Data because the course instructor is familiar with the study. We also felt that it offers a good balance between theoretical complexity and reproducibility, given its publicly available code and manageable length, which reduces concerns about exhausting our token budget. Furthermore, the paper's theoretical and algorithmic focus allows for a more direct comparison between its mathematical formulations and the corresponding code implementation. In contrast, predominantly empirical studies may be more difficult to verify, as their reproducibility often depends on the availability of the original datasets, data preprocessing procedures, and experimental settings. Therefore, we considered this paper a suitable candidate for assessing the ledger's ability to verify the consistency between research claims and their implementation.
 
 ## Step 2: Using the claim ledger framework to produce the transfer kit 
 
