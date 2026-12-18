@@ -33,6 +33,9 @@ How did the two AI-assisted workflows differ in ledger construction, reproductio
 # Our thoughts
 1. We thought the ledger compares the paper and the code, and then we let our agent to find the gap between the two. However, it seems that our agent also finds the gap between the ledger and the paper. We therefore are wondering why do we still use the ledger if the ledger is often wrong? 
 
+a. One formula was wrong. The ledger actually contradicted the paper.
+b. Two things were unclear. The ledger named the operation but gave no formula.
+
 ## Joint conclusion
 
 Write a conclusion only after checking that differences do not simply come from different data, code versions, prompts, or metric-selection rules.
