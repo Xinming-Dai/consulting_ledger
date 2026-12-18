@@ -1,0 +1,91 @@
+{
+  "input": {
+    "paper_chars": 125135,
+    "paper_tokens": 31284,
+    "code_chars": 46108,
+    "code_tokens": 11527,
+    "code_files": 10,
+    "tokens": 42811
+  },
+  "output_tokens": {
+    "transfer-card.md": 1565,
+    "reuse-checklist.md": 3062,
+    "code-map.md": 57,
+    "method_digest.md": 3134,
+    "author-questions.md": 124,
+    "ledger.yaml": 11728
+  },
+  "compression": {
+    "digest_vs_source": 13.7,
+    "card_vs_source": 27.4,
+    "tokens_saved_per_read": 39677,
+    "reads_to_pay_back_build": 2.3
+  },
+  "spent": {
+    "build_tokens": 91625,
+    "by_stage": {
+      "extract": 61411,
+      "challenge": 14999,
+      "adjudicate": 15215,
+      "render": 0,
+      "questions": 0,
+      "answer": 0,
+      "grade": 0
+    },
+    "calls_by_stage": {
+      "extract": 18,
+      "challenge": 8,
+      "adjudicate": 4,
+      "render": 0,
+      "questions": 0,
+      "answer": 0,
+      "grade": 0
+    },
+    "by_model": {
+      "openai/gpt-oss-120b": 39415,
+      "openai/gpt-oss-20b": 35268,
+      "qwen/qwen3.8-27b": 16942
+    },
+    "calls": 30,
+    "minutes_by_stage": {
+      "extract": 2.4,
+      "challenge": 0.6,
+      "adjudicate": 1.0,
+      "render": null,
+      "questions": null,
+      "answer": null,
+      "grade": null
+    }
+  },
+  "ledger": {
+    "claims": 43,
+    "assumptions": 12,
+    "by_status": {
+      "ASSERTED": 20,
+      "PROVEN": 13,
+      "ASSUMED_EXPLICIT": 12,
+      "SHOWN": 10
+    },
+    "established_share": 0.418,
+    "contested": 0,
+    "checks": 0,
+    "checks_passed": 0,
+    "checks_crashed": 0,
+    "evidence_problems": [],
+    "missing_quotes": [],
+    "challenges": 15,
+    "challenges_by_resolution": {
+      "claim_downgraded": 5,
+      "upheld_claim": 4,
+      "open": 2,
+      "claim_narrowed": 4
+    },
+    "adversary_raised": 15,
+    "author_questions": 0,
+    "author_questions_by_priority": {},
+    "valid": true,
+    "validator": "VALID\nclaims: 43 {'ASSERTED': 20, 'PROVEN': 13, 'SHOWN': 10}\nassumptions: Counter({'explicit': 10, 'implicit': 2})\nchallenges: 15 {'claim_downgraded': 5, 'upheld_claim': 4, 'open': 2, 'claim_narrowed': 4}\nauthor questions: 0 Counter()",
+    "status_changes_after_adversary": 1,
+    "claims_added_after_adversary": 0
+  }
+}

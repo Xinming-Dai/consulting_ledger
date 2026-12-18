@@ -1,0 +1,7 @@
+{
+  "title": "Stabilized Sparse Online Learning for Sparse Data",
+  "paper_url": "https://arxiv.org/abs/1604.06498",
+  "code_url": "https://github.com/TZstats-Columbia/StablizedTruncatedSGD-YTM",
+  "commit": "c80b634",
+  "code_links_in_paper": []
+}

@@ -1,0 +1,220 @@
+{
+  "new_challenges": [
+    {
+      "id": "XA-1-evidence_gap",
+      "target": "C-DESIGN-StabilizedTruncSGD",
+      "attack": "evidence_gap",
+      "argument": "The claim states that a stabilized truncated stochastic gradient descent algorithm with adaptive soft‑thresholding and stability selection is introduced, yet the abstract provides no supporting figure, table, code snippet, or proof. The excerpt only mentions the motivation and the existence of the algorithm, but offers no concrete evidence that the algorithm is indeed implemented or that its properties hold.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "none",
+          "note": "No proof or algorithmic description is provided in the excerpt or abstract."
+        }
+      ]
+    },
+    {
+      "id": "XA-2-scope_overreach",
+      "target": "C-INTERP-SGD-Complexity",
+      "attack": "scope_overreach",
+      "argument": "The claim asserts that stochastic gradient descent enjoys exceptionally low computational complexity while attaining steady convergence under mild conditions. This statement is overly general: it applies to all SGD variants, yet the paper only discusses the stabilized truncated SGD variant and does not provide any analysis or empirical evidence that the general SGD algorithm satisfies these properties. The claim therefore overreaches beyond what is demonstrated in the paper.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "none",
+          "note": "No proof or empirical evidence is given for the general SGD algorithm; only the specific stabilized variant is discussed."
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-RejectionRate",
+      "target": "C-DESIGN-RejectionRate",
+      "attack": "underspecified",
+      "argument": "The claim asserts a 'novel hyperparameter, rejection rate' is 'gradually annealed', but the provided text only describes it qualitatively as a 'less frequent truncation schedule due to our annealed reject rate' and explicitly defers the mechanism to Section 3. The specific annealing schedule (e.g., linear, exponential, or a specific function of time) is not defined in the excerpt, making the design claim underspecified.",
+      "evidence": [
+        {
+          "type": "code",
+          "ref": "Section 1, page 5",
+          "note": "Text states: 'The specific mechanism of annealing is described qualitatively here; details are promised in Section 3.'"
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-InformativeTruncation",
+      "target": "C-DESIGN-InformativeTruncation",
+      "attack": "evidence_gap",
+      "argument": "The claim states that 'informative truncation with adaptive gravity and stability selection reduces feature selection variance and improves robustness to sparsity.' However, the provided text only supports the claim that the algorithm attains 'high sparsity' and 'high stability' in a specific high-dimensional sparse data scenario (Figure 1). There is no evidence in the excerpt for 'improved robustness to sparsity' (which implies performance across varying sparsity levels) or a direct causal link between 'adaptive gravity' and 'variance reduction' distinct from the general stability observation.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 1",
+          "note": "Figure 1 shows sparsity and stability for a single dataset, not robustness across sparsity levels."
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-InformativeTruncationVariabilityReduction",
+      "target": "C-DESIGN-InformativeTruncationVariabilityReduction",
+      "attack": "evidence_gap",
+      "argument": "The claim that informative truncation reduces variability of the sparse weight vector is asserted with no supporting evidence (no figure, table, or proof). The paper only mentions a bias discussion in Lemma 2 but provides no quantitative or theoretical analysis linking informative truncation to reduced variance.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Lemma 2",
+          "note": "Lemma 2 addresses bias, not variability; no derivation of variance reduction is presented."
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-InformativeTruncationEfficiency",
+      "target": "C-DESIGN-InformativeTruncationEfficiency",
+      "attack": "evidence_gap",
+      "argument": "The efficiency claim is made without any runtime measurement, complexity analysis, or empirical benchmark. The surrounding text only qualitatively states that pre‑processing is avoided, but no data or algorithmic cost analysis is provided to substantiate the asserted computational efficiency.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "none",
+          "note": "No figure or table reporting runtime or complexity is cited."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-evidence_gap-InitHighRejectionRate",
+      "target": "C-DESIGN-InitHighRejectionRate",
+      "attack": "evidence_gap",
+      "argument": "The claim states that initializing with a high rejection rate encourages early sparsity and faster convergence. The source paragraph contains only a qualitative description and no quantitative evidence, proof, or experimental result demonstrating faster convergence. The evidence field is empty, so the claim is unsupported by any empirical or theoretical backing in the provided excerpt.",
+      "evidence": [
+        {
+          "type": "text",
+          "ref": "Section 4.2, paragraph 3",
+          "note": "Only a qualitative statement, no proof or experiment."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-evidence_gap-StabilizationGain",
+      "target": "C-DESIGN-StabilizationGain",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts a positive lower bound on the expected difference between distances of non‑stabilized and stabilized weight vectors to w*. The source cites Lemma 1 but provides no proof or derivation in the excerpt. The proof is referenced as being in Appendix A, which is not part of the provided text, so the claim lacks verifiable evidence within the paper’s main body.",
+      "evidence": [
+        {
+          "type": "text",
+          "ref": "Lemma 1",
+          "note": "Proof omitted from main text; only referenced."
+        }
+      ]
+    },
+    {
+      "id": "XA-evidence_gap-InformativeTruncationGain",
+      "target": "C-DESIGN-InformativeTruncationGain",
+      "attack": "evidence_gap",
+      "argument": "The claim states that informative truncation provides a non‑negative expected improvement in squared error over uniform gravity under Assumption 3, but the source is listed only as “Lemma 2 | evidence: none”. The excerpt of Lemma 2’s proof shows algebraic relations for truncation operators and does not contain any expectation‑over‑error analysis, nor does it reference squared‑error improvement. Therefore the paper provides no evidence that the expected improvement is non‑negative, creating an evidence gap.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Proof of Lemma 2",
+          "note": "Only defines truncation operators; no expected error analysis."
+        }
+      ]
+    },
+    {
+      "id": "XA-scope_overreach-AccumulatedCounterImprovement",
+      "target": "C-DESIGN-AccumulatedCounterImprovement",
+      "attack": "scope_overreach",
+      "argument": "The claim asserts that using accumulated counters κs and bs across stages improves selection‑probability estimation, leads to more accurate sparse learning and steadier convergence. The paper text only introduces the accumulated counter κs and shows its definition; it never provides a theoretical or empirical argument that this modification improves estimation accuracy or convergence speed. Thus the claim extends beyond what is demonstrated in the source (Section 5, page 23) and over‑reaches the provided evidence.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Section 5, page 23",
+          "note": "Only defines κs; no performance analysis."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-evidence_gap-ImprovedPerformance",
+      "target": "C-DESIGN-ImprovedPerformance",
+      "attack": "evidence_gap",
+      "argument": "The claim states that the proposed algorithm achieves favorable prediction accuracy and feature selection compared to the original truncated gradient algorithm, yet the source is only the Conclusion paragraph with no supporting table, figure, or statistical test. The excerpt provides no empirical evidence (e.g., accuracy numbers or significance tests) to substantiate this assertion.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Conclusion, para 1",
+          "note": "No quantitative data presented"
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-evidence_gap-LinearShrinkageRelation",
+      "target": "C-DESIGN-LinearShrinkageRelation",
+      "attack": "evidence_gap",
+      "argument": "The claim asserts that shrinkage magnitude should be proportional to feature data density, but the source cites Section 6.3.2 and Figure 3, yet the figure is not provided in the excerpt and no quantitative relationship or formula is shown. Thus the claim lacks concrete evidence supporting the proportionality assertion.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 3",
+          "note": "Figure not included; no data shown"
+        }
+      ]
+    },
+    {
+      "id": "XA-DESIGN-FeatureSelectionStability-EvidenceGap",
+      "target": "C-DESIGN-FeatureSelectionStability",
+      "attack": "evidence_gap",
+      "argument": "The claim that the proposed algorithm does not exhibit a pre‑exposed preference towards any density level is supported only by a figure caption with no quantitative analysis, statistical test, or formal argument in the paper. The text provides a qualitative statement but no empirical evidence (e.g., plots of selection frequency vs. density, significance tests) to substantiate the absence of bias.",
+      "evidence": [
+        {
+          "type": "figure",
+          "ref": "Figure 3 caption",
+          "note": "Caption mentions the claim but the figure itself is not provided and no numerical comparison is given."
+        }
+      ]
+    },
+    {
+      "id": "XA-THEOREM-2-RegretBound-ScopeOverreach",
+      "target": "C-THEOREM-2-RegretBound",
+      "attack": "scope_overreach",
+      "argument": "The theorem states a bound that includes a \"stability penalty term involving the difference in stable feature set sizes,\" yet the proof excerpt only shows a rearrangement of equation (37) and a bound on k̃_{t,j} ≤ K. No derivation or justification of the specific penalty term is presented, so the claim extends beyond what is actually proved.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Section 4, page 45, Equation (37)",
+          "note": "Proof only mentions rearranging (37) and the bound on k̃_{t,j}; the penalty term is not derived."
+        }
+      ]
+    },
+    {
+      "id": "XA-CLAIM-UNDERSPECIFIED",
+      "target": "C-DESIGN-StabilityPenalty",
+      "attack": "underspecified",
+      "argument": "The claim states that the regret bound includes a negative penalty term proportional to the sum of squared differences between the estimated stable feature set size and the true stable feature set size, but it never specifies the proportionality constant or how the penalty is computed (e.g., whether it is a simple scalar multiple, a function of time, or depends on other parameters). Without this explicit definition, the claim cannot be verified or reproduced, and the design is incomplete.",
+      "evidence": [
+        {
+          "type": "proof",
+          "ref": "Section 4, page 45, Equation (37)",
+          "note": "Equation (37) mentions a penalty term but does not provide the coefficient or functional form."
+        }
+      ]
+    }
+  ],
+  "missed_items": [],
+  "verified_ok": [
+    "C-DESIGN-SoftThresholding",
+    "C-EMPIRICAL-StabilityGain",
+    "C-DESIGN-AnnealedRejectRate",
+    "C-DESIGN-InformativeTruncationBiasReduction",
+    "C-DESIGN-ImprovedVariance",
+    "C-DESIGN-ParallelVarianceReduction",
+    "C-DESIGN-ImprovedConvergence",
+    "C-DESIGN-AdaptiveGravityScheme",
+    "C-DESIGN-ModifiedSelectionProbability",
+    "C-DESIGN-AdaptiveBurstSize",
+    "C-DESIGN-AdaptiveBurstFasterConvergence",
+    "C-DESIGN-RegretBound",
+    "C-DESIGN-ImprovedStabilityBound",
+    "C-DESIGN-NonNegativityIneq22",
+    "C-LEMMA-2-ErrorDifferenceNonNeg",
+    "C-THEOREM-1-StabilizedTruncationNonIncrease"
+  ],
+  "disputed_resolutions": [],
+  "author_question_audit": []
+}
