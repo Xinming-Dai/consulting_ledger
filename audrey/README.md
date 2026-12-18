@@ -1,18 +1,5 @@
 # Audrey's reproduction workspace
 
-Add Audrey's independent ChatGPT-assisted claim ledger, reproduction code, results, documentation, reflection, and citations here.
+audrey's output.
 
-Recommended structure:
-
-```text
-audrey/
-  README.md
-  AI-USE.md
-  REFLECTION.md
-  CITATIONS.bib
-  ledger/
-  reproduction/
-  docs/
-```
-
-Keep raw outputs and logs alongside the code that generated them. See the repository-level [collaboration guide](../CONTRIBUTING.md).
+the directory [transfer-kit] contains the transfer-kit produced by the ledger lab process. the [five-claims] directory contains the GPT output uploading the transfer-kit and running /reproduce-a-result.
