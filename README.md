@@ -4,34 +4,25 @@ This repository compares two independent AI-assisted claim-ledger reproductions 
 
 > Ma, Y. and Zheng, T. (2016). *Stabilized Sparse Online Learning for Sparse Data.* arXiv:1604.06498.
 
-Each contributor keeps their ledger, prompts/task descriptions, reproduction code, raw outputs, and reflection in a separate folder. This preserves the evidence needed to compare AI workflows without overwriting or blending results.
-
 ## Contributors
 
-| Contributor | AI workflow | Materials |
+| Contributor | AI workflow | Start here (TL;DR) |
 |---|---|---|
-| Mia | Ledger Lab and Claude Code, with documented coding-agent assistance | [mia/](mia/README.md) |
-| Audrey | ChatGPT workflow | [audrey/](audrey/README.md) |
+| Mia | Ledger Lab and Claude Code, with documented coding-agent assistance | [mia/README.md](mia/README.md) |
+| Audrey | Ledger Lab and ChatGPT, with documented coding-agent assistance | [audrey/transfer-kit/START-HERE.md](audrey/transfer-kit/START-HERE.md) |
 
 ## Comparison
 
-The shared comparison belongs in [comparison/comparison.md](comparison/comparison.md). It should compare only completed, cited work and explicitly distinguish workflow differences from result differences.
+| Version | Where |
+|---|---|
+| Human-written | [reflection_comparison/reflection_and_comparison.md](reflection_comparison/reflection_and_comparison.md) |
+| AI-generated | [reflection_comparison/AI_generated_comparison/](reflection_comparison/AI_generated_comparison/) ([ledger](reflection_comparison/AI_generated_comparison/ledger-comparison.md), [feedback](reflection_comparison/AI_generated_comparison/feedback-comparison.md)) |
 
-## Repository rules
+## Repository layout
 
-- Do not edit another contributor's folder without agreement.
-- Preserve raw AI outputs, result files, and logs; add reviewed corrections separately.
-- Keep prompts or task descriptions, environment details, code versions, data provenance, seeds, and patches with each reproduction.
-- Use pull requests to merge work into `main`.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and collaboration workflow. The assignment requirements are preserved in [CLAUDE.md](CLAUDE.md).
-
-## Cloning
-
-The authors' released code is pinned as a Git submodule. Clone with:
-
-```sh
-git clone --recurse-submodules git@github.com:Xinming-Dai/consulting_ledger.git
+```text
+.
+├── mia/                    Mia's transfer kit, reproduction code, and results
+├── audrey/                 Audrey's transfer kit and five-claims check
+└── reflection_comparison/  Human-written and AI-generated comparisons
 ```
-
-If you already cloned the repository, run `git submodule update --init --recursive` before rerunning Mia's experiment.
