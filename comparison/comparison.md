@@ -2,9 +2,11 @@
 
 ## Top-level observations
 
-The agents conduct a check for ledger accuracy when producing the ledger-feedback.md, which we didn't anticipate---i.e. deciding not to take the ledger at face-value and instead auditing it. Question for the future: when the ledger creation is done, reproducing the results using the ledger
+1. The agents conduct a check for ledger accuracy when producing the ledger-feedback.md, which we didn't anticipate---i.e. deciding not to take the ledger at face-value and instead auditing it. Our agents did find many gaps between the ledger and the paper; ledger is insufficient, unclear, or wrong. Question for the future: when the ledger creation is done, would reproducing the results using the ledger require this ledger audit as well? If the ledger often has incomplete or incorrect claims, to what degree should an agent trying to reproduce the paper's results rely on it?
 
-Complete this file only after both contributions are present and each result can be traced to its own code, ledger, and output files.
+
+
+
 
 ## Comparison question
 
@@ -34,8 +36,6 @@ How did the two AI-assisted workflows differ in ledger construction, reproductio
 | Failure modes | | | |
 | Human verification required | | | |
 
-# Our thoughts
-1. We thought the ledger compares the paper and the code, and then we let our agent to find the gap between the two. However, it seems that our agent also finds the gap between the ledger and the paper. We therefore are wondering why do we still use the ledger if the ledger is often wrong? 
 
 a. One formula was wrong. The ledger actually contradicted the paper.
 b. Two things were unclear. The ledger named the operation but gave no formula.

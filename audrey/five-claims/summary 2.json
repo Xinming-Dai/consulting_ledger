@@ -1,0 +1,74 @@
+{
+  "paper": "https://arxiv.org/abs/1604.06498v3",
+  "repository": "https://github.com/TZstats-Columbia/StablizedTruncatedSGD-YTM",
+  "commit": "c80b634f695a6915f06b7ba254e7fcb1a093407d",
+  "totals": {
+    "cases": 45,
+    "scored": 22,
+    "matched": 11,
+    "differed": 11,
+    "unscored": 23
+  },
+  "attempts": [
+    {
+      "function": "adaptive_burst_size",
+      "ledger_id": "C-DESIGN-AdaptiveBurstSize",
+      "cases": 9,
+      "scored": 0,
+      "matched": 0,
+      "differed": 0,
+      "unscored": 9,
+      "frozen_at": "2026-12-18T11:16:50",
+      "rtol": 0,
+      "atol": 0
+    },
+    {
+      "function": "soft_threshold",
+      "ledger_id": "C-DESIGN-SoftThresholding",
+      "cases": 8,
+      "scored": 6,
+      "matched": 6,
+      "differed": 0,
+      "unscored": 2,
+      "frozen_at": "2026-12-18T11:37:20",
+      "rtol": 1e-12,
+      "atol": 1e-14
+    },
+    {
+      "function": "rejection_rate",
+      "ledger_id": "C-DESIGN-AnnealingFunction",
+      "cases": 9,
+      "scored": 8,
+      "matched": 2,
+      "differed": 6,
+      "unscored": 1,
+      "frozen_at": "2026-12-18T11:37:43",
+      "rtol": 1e-12,
+      "atol": 1e-12
+    },
+    {
+      "function": "adaptive_gravity",
+      "ledger_id": "C-DESIGN-AdaptiveGravityScheme",
+      "cases": 10,
+      "scored": 5,
+      "matched": 0,
+      "differed": 5,
+      "unscored": 5,
+      "frozen_at": "2026-12-18T11:38:09",
+      "rtol": 0.0,
+      "atol": 0.0
+    },
+    {
+      "function": "selection_probability",
+      "ledger_id": "C-DESIGN-ModifiedSelectionProbability",
+      "cases": 9,
+      "scored": 3,
+      "matched": 3,
+      "differed": 0,
+      "unscored": 6,
+      "frozen_at": "2026-12-18T11:38:35",
+      "rtol": 1e-12,
+      "atol": 1e-12
+    }
+  ]
+}
