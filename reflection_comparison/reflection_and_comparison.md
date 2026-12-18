@@ -2,7 +2,7 @@
 
 ## Step 1: Selecting a paper
 
-We chose the paper Stabilized Sparse Online Learning for Sparse Data because the course instructor is familiar with the study. We also felt that it offers a good balance between theoretical complexity and reproducibility, given its publicly available code and manageable length, which reduces concerns about exhausting our token budget. Furthermore, the paper's theoretical and algorithmic focus allows for a more direct comparison between its mathematical formulations and the corresponding code implementation. In contrast, predominantly empirical studies may be more difficult to verify, as their reproducibility often depends on the availability of the original datasets, data preprocessing procedures, and experimental settings. Therefore, we considered this paper a suitable candidate for assessing the ledger's ability to verify the consistency between research claims and their implementation.
+We chose the paper Stabilized Sparse Online Learning for Sparse Data. given its publicly available code and manageable length, there are reduced concerns about exhausting our token budget. We felt that it offers a good mix between theoretical complexity (involving proofs) and experimental results (with code): its balance theoretical and algorithmic results allow for a more direct comparison between its mathematical formulations and the corresponding code implementation. In contrast, primarily empirical studies may be more difficult to audit/verify, as their reproducibility often depends on the availability of the original datasets, data preprocessing procedures, and experimental settings, etc. etc., while only theoretical papers don't have code to experimentally corroborate results. Therefore, we considered this paper a suitable candidate for assessing the ledger's ability to verify the consistency between research claims and their implementation.
 
 ## Step 2: Using the claim ledger framework to produce the transfer kit 
 
@@ -18,7 +18,7 @@ Questions request a response:
 
 2. "After the freeze, may I download the repository listed in the kit, inspect it, and run the authors’ relevant code in the local sandbox? The reproduce-a-result skill asks for permission because this runs third-party code on your machine." *Yes, run the inspected code in the sandbox.*
 
-## Step 4: Evaluating the workflow
+## Steps 4 & 5: Evaluating the workflow
 
 ### Top-level observations
 
@@ -26,7 +26,7 @@ Questions request a response:
 
 2. We think that the models producing the ledger might be too primitive, as AI should be more than capable of producing a reasonable, accurate, and rigorous audit of a paper (especially the math). The two agents that we use (Claude Sonnet 5.5 High and GPT 6.3 Astra Ultra) to provide feedback for the ledgers are mostly in agreement. The structure of the ledger itself and the pipeline seem easy enough to use, only the accuracy is really suffering.
 
-3. We also notice that the instructions from the github could be clearer: for example, a layman may not know that the instructions to use Claude are equally applicable to ChatGPT or another agent. 
+3. We also notice that the instructions from the github could be clearer: for example, a layman may not know that the instructions to use Claude are equally applicable to ChatGPT or another agent. A small reminder for the reader about the difference between "/use-this-method" and "/reproduce-a-result" might also be helpful if a reader hadn't read or remembered the instructions/documentation from another part of the project/repo. Also, for some reason, I blanked and initially thought that "method" meant function (as in python function/java method).
 
 ### Ledger comparison
 
@@ -39,39 +39,12 @@ Example: "The most consequential example is the number of updates between weight
 2. The ledger is unclear: it names an operation but gave no formula. Example: Both ledgers name the soft-thresholding operation but omit its mathematical definition. [Equation (5) of the paper](https://arxiv.org/pdf/1604.06498v3#page=7) specifies how to reduce each weight toward zero while preserving its sign. Both reproduction attempts independently supplied the missing formula from prior knowledge, making it difficult to attribute successful reproduction to the ledger alone.
 3. The ledgers disagree with one another. Example: The two ledgers give conflicting instructions for choosing the threshold for weight reduction. One specifies the smallest value satisfying a given condition, while the other specifies the least upper bound of all values satisfying that condition, consistent with [Equation (11) of the paper](https://arxiv.org/pdf/1604.06498v3#page=16). The former labels its claim `PROVEN`, while the latter labels it `ASSERTED`. The two runs therefore disagree on both the mathematical rule and the strength of its supporting evidence.
 
-
 ### Feedback comparison
 
+Our two agents’ ledger feedbacks were mostly consistent despite that the ledgers themselves had discrepancies. For example, although the two ledgers provided different incorrect formulas (example above) for the number of updtaes between weight reductions, both agents independently found the error and gave the same correction. Again, we suspect it may have something to do with the more primitive models used to create the ledger compared to the expensive ones Mia and Audrey used to do the reproduction/audit.
 
-<!-- ## Comparison question
+## Step 6: Conclusion
 
-How did the two AI-assisted workflows differ in ledger construction, reproduction planning, source verification, and conclusions about the same paper?
+Comments/thoughts on improvements above.
 
-## Controlled context
-
-| Factor | Mia | Audrey | Comparable? |
-|---|---|---|---|
-| Paper/version | | | |
-| Code commit | | | |
-| Data file/version | | | |
-| Main AI system | | | |
-| Other AI tools | | | |
-| Task descriptions/prompts retained | | | |
-| Environment | | | |
-| Reproduction target | | | |
-| Metric rule | | | |
-
-## Side-by-side findings
-
-| Topic | Mia | Audrey | Evidence links |
-|---|---|---|---|
-| Ledger coverage | | | |
-| Formula/code discrepancies | | | |
-| Reproduction outcome | | | |
-| Failure modes | | | |
-| Human verification required | | | |
-
-
-## Joint conclusion
-
-Write a conclusion only after checking that differences do not simply come from different data, code versions, prompts, or metric-selection rules. -->
+We conclude that AI can be an invaluable tool in checking the reproducibility of results. It seems that our agents (advanced expensive models) are very stable, whereas the ledgers are not. We think that the framework that the ledger offers is easy to use, well organized, and, provided the ledger results themselves are sufficiently accurate, very useful to someone who's interested in reproducing the results of a paper, and functionally also auditing or understanding the results.
