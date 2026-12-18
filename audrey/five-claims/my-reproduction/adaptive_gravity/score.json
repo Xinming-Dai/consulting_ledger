@@ -1,0 +1,61 @@
+{
+  "function": "adaptive_gravity",
+  "matched": 0,
+  "scored": 5,
+  "not_scored": 5,
+  "rtol": 0.0,
+  "atol": 0.0,
+  "frozen_at": "2026-12-18T11:38:09",
+  "cases": [
+    {
+      "id": "mixed_signs_and_counts",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No common positive count converts the R amount into the frozen base threshold."
+    },
+    {
+      "id": "equal_counts",
+      "result": "differs",
+      "why": "output: expected 0.44999999999999996, got 0.0"
+    },
+    {
+      "id": "tied_magnitudes",
+      "result": "differs",
+      "why": "output: expected 0.875, got 0.0"
+    },
+    {
+      "id": "zero_target",
+      "result": "differs",
+      "why": "output: expected 3.3333333333333332e-15, got 0.0"
+    },
+    {
+      "id": "unit_target_all_zero",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No common positive count converts the R amount into the frozen base threshold."
+    },
+    {
+      "id": "exactly_at_target",
+      "result": "differs",
+      "why": "output: expected 0.07500000000000001, got 0.0"
+    },
+    {
+      "id": "target_too_low",
+      "result": "differs",
+      "why": "output: expected 0.072, got None"
+    },
+    {
+      "id": "zero_weight_absent",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No common positive count converts the R amount into the frozen base threshold."
+    },
+    {
+      "id": "nonzero_weight_absent",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No common positive count converts the R amount into the frozen base threshold."
+    },
+    {
+      "id": "all_absent",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No common positive count converts the R amount into the frozen base threshold."
+    }
+  ]
+}

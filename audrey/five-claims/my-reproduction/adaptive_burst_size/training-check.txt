@@ -1,0 +1,2 @@
+hinge	ERROR $ operator is invalid for atomic vectors at trunc$v_new
+logistic	ERROR $ operator is invalid for atomic vectors at trunc$v_new

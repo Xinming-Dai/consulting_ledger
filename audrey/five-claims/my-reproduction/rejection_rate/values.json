@@ -1,0 +1,143 @@
+{
+  "function": "rejection_rate",
+  "note": "Extra values are post-freeze checks outside the score.",
+  "reference": "Hinge and logistic R sources must agree for each reported reference value.",
+  "cases": [
+    {
+      "id": "excluded_0",
+      "inputs": {
+        "sparsity": 0.0,
+        "beta0": 0.8,
+        "gamma": 1.0
+      },
+      "frozen": 0.8,
+      "reference": 0.8,
+      "result": "match",
+      "extra": {
+        "printed_equation_12": 0.0,
+        "python_translation_of_R": 0.8
+      }
+    },
+    {
+      "id": "excluded_2",
+      "inputs": {
+        "sparsity": 0.25,
+        "beta0": 0.8,
+        "gamma": 1.0
+      },
+      "frozen": 0.41970649086506273,
+      "reference": 0.5310707661642634,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.15716557748994636,
+        "python_translation_of_R": 0.5310707661642634
+      }
+    },
+    {
+      "id": "excluded_4",
+      "inputs": {
+        "sparsity": 0.5,
+        "beta0": 0.8,
+        "gamma": 1.0
+      },
+      "frozen": 0.2151531370959961,
+      "reference": 0.3012848071843856,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.3380727513015298,
+        "python_translation_of_R": 0.3012848071843856
+      }
+    },
+    {
+      "id": "excluded_6",
+      "inputs": {
+        "sparsity": 0.75,
+        "beta0": 0.8,
+        "gamma": 1.0
+      },
+      "frozen": 0.08738541805842875,
+      "reference": 0.10198366131423003,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.5494647382228355,
+        "python_translation_of_R": 0.10198366131423003
+      }
+    },
+    {
+      "id": "excluded_8",
+      "inputs": {
+        "sparsity": 1.0,
+        "beta0": 0.8,
+        "gamma": 1.0
+      },
+      "frozen": 0.0,
+      "reference": -0.07357588823428846,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.8,
+        "python_translation_of_R": -0.07357588823428846
+      }
+    },
+    {
+      "id": "gamma_negative",
+      "inputs": {
+        "sparsity": 0.5,
+        "beta0": 0.8,
+        "gamma": -1.0
+      },
+      "frozen": 0.5848468629040039,
+      "reference": 0.467970000576925,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.467970000576925,
+        "python_translation_of_R": 0.467970000576925
+      }
+    },
+    {
+      "id": "gamma_zero",
+      "inputs": {
+        "sparsity": 0.5,
+        "beta0": 0.8,
+        "gamma": 0.0
+      },
+      "frozen": 0.4,
+      "reference": null,
+      "reason": "Both R variants returned nan for schedule.",
+      "result": "not scored",
+      "extra": {
+        "printed_equation_12": 0.4,
+        "python_translation_of_R": null
+      }
+    },
+    {
+      "id": "beta0_zero",
+      "inputs": {
+        "sparsity": 0.25,
+        "beta0": 0.0,
+        "gamma": -1.0
+      },
+      "frozen": 0.0,
+      "reference": 0.0,
+      "result": "match",
+      "extra": {
+        "printed_equation_12": 0.0,
+        "python_translation_of_R": 0.0
+      }
+    },
+    {
+      "id": "beta0_one",
+      "inputs": {
+        "sparsity": 0.75,
+        "beta0": 1.0,
+        "gamma": -1.0
+      },
+      "frozen": 0.4753668864186717,
+      "reference": 0.32192809488736235,
+      "result": "differs",
+      "extra": {
+        "printed_equation_12": 0.8073549220576041,
+        "python_translation_of_R": 0.32192809488736235
+      }
+    }
+  ]
+}

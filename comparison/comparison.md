@@ -1,5 +1,9 @@
 # Mia and Audrey: comparison plan
 
+## Top-level observations
+
+The agents conduct a check for ledger accuracy when producing the ledger-feedback.md, which we didn't anticipate---i.e. deciding not to take the ledger at face-value and instead auditing it. Question for the future: when the ledger creation is done, reproducing the results using the ledger
+
 Complete this file only after both contributions are present and each result can be traced to its own code, ledger, and output files.
 
 ## Comparison question

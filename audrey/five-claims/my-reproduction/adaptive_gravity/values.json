@@ -1,0 +1,274 @@
+{
+  "function": "adaptive_gravity",
+  "note": "Extra values are post-freeze checks outside the score.",
+  "reference": "Hinge and logistic R sources must agree for each reported reference value.",
+  "cases": [
+    {
+      "id": "mixed_signs_and_counts",
+      "inputs": {
+        "weights": [
+          1.2,
+          -0.05,
+          0.6,
+          -3.0
+        ],
+        "counts": [
+          2,
+          3,
+          1,
+          4
+        ],
+        "beta_s": 0.5
+      },
+      "frozen": 0.0,
+      "reference": null,
+      "reason": "No common positive count converts the R amount into the frozen base threshold.",
+      "result": "not scored",
+      "extra": {
+        "R_amount_before_conversion": 0.8999999999999999,
+        "python_translation_of_R": 0.8999999999999999
+      }
+    },
+    {
+      "id": "equal_counts",
+      "inputs": {
+        "weights": [
+          1.2,
+          -0.05,
+          0.6,
+          -3.0
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "beta_s": 0.5
+      },
+      "frozen": 0.0,
+      "reference": 0.44999999999999996,
+      "result": "differs",
+      "extra": {
+        "R_amount_before_conversion": 0.8999999999999999,
+        "python_translation_of_R": 0.8999999999999999
+      }
+    },
+    {
+      "id": "tied_magnitudes",
+      "inputs": {
+        "weights": [
+          -0.5,
+          0.5,
+          -0.5,
+          2.0
+        ],
+        "counts": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "beta_s": 0.75
+      },
+      "frozen": 0.0,
+      "reference": 0.875,
+      "result": "differs",
+      "extra": {
+        "R_amount_before_conversion": 0.875,
+        "python_translation_of_R": 0.875
+      }
+    },
+    {
+      "id": "zero_target",
+      "inputs": {
+        "weights": [
+          1e-14,
+          -1.0
+        ],
+        "counts": [
+          3,
+          3
+        ],
+        "beta_s": 0.0
+      },
+      "frozen": 0.0,
+      "reference": 3.3333333333333332e-15,
+      "result": "differs",
+      "extra": {
+        "R_amount_before_conversion": 1e-14,
+        "python_translation_of_R": 1e-14
+      }
+    },
+    {
+      "id": "unit_target_all_zero",
+      "inputs": {
+        "weights": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "counts": [
+          1,
+          2,
+          3
+        ],
+        "beta_s": 1.0
+      },
+      "frozen": 0.0,
+      "reference": null,
+      "reason": "No common positive count converts the R amount into the frozen base threshold.",
+      "result": "not scored",
+      "extra": {
+        "R_amount_before_conversion": 0.0,
+        "python_translation_of_R": 0.0
+      }
+    },
+    {
+      "id": "exactly_at_target",
+      "inputs": {
+        "weights": [
+          0.0,
+          0.2,
+          -0.7,
+          3.0
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "beta_s": 0.25
+      },
+      "frozen": 0.0,
+      "reference": 0.07500000000000001,
+      "result": "differs",
+      "extra": {
+        "R_amount_before_conversion": 0.15000000000000002,
+        "python_translation_of_R": 0.15000000000000002
+      }
+    },
+    {
+      "id": "target_too_low",
+      "inputs": {
+        "weights": [
+          0.0,
+          0.2,
+          -0.7,
+          3.0
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          2
+        ],
+        "beta_s": 0.24
+      },
+      "frozen": null,
+      "reference": 0.072,
+      "result": "differs",
+      "extra": {
+        "R_amount_before_conversion": 0.144,
+        "python_translation_of_R": 0.144
+      }
+    },
+    {
+      "id": "zero_weight_absent",
+      "inputs": {
+        "weights": [
+          0.0,
+          0.2,
+          -0.7,
+          3.0
+        ],
+        "counts": [
+          0,
+          2,
+          2,
+          2
+        ],
+        "beta_s": 0.24
+      },
+      "frozen": 0.0,
+      "reference": null,
+      "reason": "No common positive count converts the R amount into the frozen base threshold.",
+      "result": "not scored",
+      "extra": {
+        "R_amount_before_conversion": 0.144,
+        "python_translation_of_R": 0.144
+      }
+    },
+    {
+      "id": "nonzero_weight_absent",
+      "inputs": {
+        "weights": [
+          0.0,
+          0.2,
+          -0.7,
+          3.0
+        ],
+        "counts": [
+          2,
+          2,
+          2,
+          0
+        ],
+        "beta_s": 0.25
+      },
+      "frozen": null,
+      "reference": null,
+      "reason": "No common positive count converts the R amount into the frozen base threshold.",
+      "result": "not scored",
+      "extra": {
+        "R_amount_before_conversion": 0.15000000000000002,
+        "python_translation_of_R": 0.15000000000000002
+      }
+    },
+    {
+      "id": "all_absent",
+      "inputs": {
+        "weights": [
+          0.0,
+          -0.2
+        ],
+        "counts": [
+          0,
+          0
+        ],
+        "beta_s": 0.5
+      },
+      "frozen": null,
+      "reference": null,
+      "reason": "No common positive count converts the R amount into the frozen base threshold.",
+      "result": "not scored",
+      "extra": {
+        "R_amount_before_conversion": 0.1,
+        "python_translation_of_R": 0.1
+      }
+    }
+  ],
+  "separate_equation_11_example": {
+    "changes": [
+      2.0,
+      -4.0
+    ],
+    "counts": [
+      2,
+      2
+    ],
+    "thresholds": [
+      0,
+      1,
+      2,
+      100
+    ],
+    "fractions": [
+      1.0,
+      0.5,
+      0.0,
+      0.0
+    ]
+  }
+}

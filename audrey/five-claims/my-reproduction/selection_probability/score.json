@@ -1,0 +1,53 @@
+{
+  "function": "selection_probability",
+  "matched": 3,
+  "scored": 3,
+  "not_scored": 6,
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "frozen_at": "2026-12-18T11:38:35",
+  "cases": [
+    {
+      "id": "current_only",
+      "result": "match"
+    },
+    {
+      "id": "earlier_none_selected",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No corresponding R input for a separate count of previous opportunities."
+    },
+    {
+      "id": "earlier_all_selected",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No corresponding R input for a separate count of previous opportunities."
+    },
+    {
+      "id": "both_stages_mixed",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No corresponding R input for a separate count of previous opportunities."
+    },
+    {
+      "id": "one_current_observation",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No corresponding R input for a separate count of previous opportunities."
+    },
+    {
+      "id": "earlier_only",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No corresponding R input for a separate count of previous opportunities."
+    },
+    {
+      "id": "never_selected",
+      "result": "match"
+    },
+    {
+      "id": "always_selected",
+      "result": "match"
+    },
+    {
+      "id": "no_observations",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: No positive denominator for the R rejection fraction."
+    }
+  ]
+}

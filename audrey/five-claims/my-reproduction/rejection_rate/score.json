@@ -1,0 +1,54 @@
+{
+  "function": "rejection_rate",
+  "matched": 2,
+  "scored": 8,
+  "not_scored": 1,
+  "rtol": 1e-12,
+  "atol": 1e-12,
+  "frozen_at": "2026-12-18T11:37:43",
+  "cases": [
+    {
+      "id": "excluded_0",
+      "result": "match"
+    },
+    {
+      "id": "excluded_2",
+      "result": "differs",
+      "why": "output: expected 0.5310707661642634, got 0.41970649086506273"
+    },
+    {
+      "id": "excluded_4",
+      "result": "differs",
+      "why": "output: expected 0.3012848071843856, got 0.2151531370959961"
+    },
+    {
+      "id": "excluded_6",
+      "result": "differs",
+      "why": "output: expected 0.10198366131423003, got 0.08738541805842875"
+    },
+    {
+      "id": "excluded_8",
+      "result": "differs",
+      "why": "output: expected -0.07357588823428846, got 0.0"
+    },
+    {
+      "id": "gamma_negative",
+      "result": "differs",
+      "why": "output: expected 0.467970000576925, got 0.5848468629040039"
+    },
+    {
+      "id": "gamma_zero",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: Both R variants returned nan for schedule."
+    },
+    {
+      "id": "beta0_zero",
+      "result": "match"
+    },
+    {
+      "id": "beta0_one",
+      "result": "differs",
+      "why": "output: expected 0.32192809488736235, got 0.4753668864186717"
+    }
+  ]
+}

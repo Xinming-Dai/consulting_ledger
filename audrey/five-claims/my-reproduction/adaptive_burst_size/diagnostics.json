@@ -1,0 +1,258 @@
+{
+  "scope": "R assignments only. Added p after the freeze. Not the blind score.",
+  "R_Theta": 0.5,
+  "below_minimum": 6,
+  "cases": [
+    {
+      "id": "one_feature",
+      "inputs": {
+        "K0": 10,
+        "alpha": 1,
+        "previous_size": 1
+      },
+      "frozen_output": 7,
+      "minimum": {
+        "p": 2,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 2,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "tenth_retained": {
+        "p": 10,
+        "hinge": 30,
+        "logistic": 30,
+        "corrected": 30
+      }
+    },
+    {
+      "id": "nine_features",
+      "inputs": {
+        "K0": 10,
+        "alpha": 1,
+        "previous_size": 9
+      },
+      "frozen_output": 23,
+      "minimum": {
+        "p": 10,
+        "hinge": 8,
+        "logistic": 8,
+        "corrected": 8
+      },
+      "frozen_below_minimum": false,
+      "half_retained": {
+        "p": 18,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "tenth_retained": {
+        "p": 90,
+        "hinge": 30,
+        "logistic": 30,
+        "corrected": 30
+      },
+      "possible_match": {
+        "p": 42,
+        "hinge": 23,
+        "logistic": 23,
+        "corrected": 23
+      }
+    },
+    {
+      "id": "same_product",
+      "inputs": {
+        "K0": 10,
+        "alpha": 0.5,
+        "previous_size": 2
+      },
+      "frozen_output": 7,
+      "minimum": {
+        "p": 3,
+        "hinge": 11,
+        "logistic": 11,
+        "corrected": 11
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 4,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "tenth_retained": {
+        "p": 20,
+        "hinge": 30,
+        "logistic": 30,
+        "corrected": 30
+      }
+    },
+    {
+      "id": "below_half",
+      "inputs": {
+        "K0": 5,
+        "alpha": 0.64,
+        "previous_size": 1
+      },
+      "frozen_output": 2,
+      "minimum": {
+        "p": 2,
+        "hinge": 7,
+        "logistic": 7,
+        "corrected": 7
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 2,
+        "hinge": 7,
+        "logistic": 7,
+        "corrected": 7
+      },
+      "tenth_retained": {
+        "p": 10,
+        "hinge": 15,
+        "logistic": 15,
+        "corrected": 15
+      }
+    },
+    {
+      "id": "above_half",
+      "inputs": {
+        "K0": 5,
+        "alpha": 0.65,
+        "previous_size": 1
+      },
+      "frozen_output": 3,
+      "minimum": {
+        "p": 2,
+        "hinge": 7,
+        "logistic": 7,
+        "corrected": 7
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 2,
+        "hinge": 7,
+        "logistic": 7,
+        "corrected": 7
+      },
+      "tenth_retained": {
+        "p": 10,
+        "hinge": 15,
+        "logistic": 15,
+        "corrected": 15
+      }
+    },
+    {
+      "id": "empty_set",
+      "inputs": {
+        "K0": 10,
+        "alpha": 1,
+        "previous_size": 0
+      },
+      "frozen_output": 0,
+      "empty_set": {
+        "p": 4,
+        "hinge": "Inf",
+        "logistic": "Inf",
+        "corrected": null
+      }
+    },
+    {
+      "id": "small_positive",
+      "inputs": {
+        "K0": 2,
+        "alpha": 0.125,
+        "previous_size": 1
+      },
+      "frozen_output": 1,
+      "minimum": {
+        "p": 2,
+        "hinge": 3,
+        "logistic": 3,
+        "corrected": 3
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 2,
+        "hinge": 3,
+        "logistic": 3,
+        "corrected": 3
+      },
+      "tenth_retained": {
+        "p": 10,
+        "hinge": 6,
+        "logistic": 6,
+        "corrected": 6
+      }
+    },
+    {
+      "id": "tiny_alpha",
+      "inputs": {
+        "K0": 10,
+        "alpha": 1e-18,
+        "previous_size": 1
+      },
+      "frozen_output": 1,
+      "minimum": {
+        "p": 2,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "frozen_below_minimum": true,
+      "half_retained": {
+        "p": 2,
+        "hinge": 14,
+        "logistic": 14,
+        "corrected": 14
+      },
+      "tenth_retained": {
+        "p": 10,
+        "hinge": 30,
+        "logistic": 30,
+        "corrected": 30
+      }
+    },
+    {
+      "id": "large_set",
+      "inputs": {
+        "K0": 25,
+        "alpha": 0.01,
+        "previous_size": 100000
+      },
+      "frozen_output": 173,
+      "minimum": {
+        "p": 100001,
+        "hinge": 18,
+        "logistic": 18,
+        "corrected": 18
+      },
+      "frozen_below_minimum": false,
+      "half_retained": {
+        "p": 200000,
+        "hinge": 35,
+        "logistic": 35,
+        "corrected": 35
+      },
+      "tenth_retained": {
+        "p": 1000000,
+        "hinge": 75,
+        "logistic": 75,
+        "corrected": 75
+      },
+      "possible_match": {
+        "p": 50000000,
+        "hinge": 173,
+        "logistic": 173,
+        "corrected": 173
+      }
+    }
+  ]
+}

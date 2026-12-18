@@ -1,0 +1,149 @@
+{
+  "function": "selection_probability",
+  "note": "Extra values are post-freeze checks outside the score.",
+  "reference": "Hinge and logistic R sources must agree for each reported reference value.",
+  "cases": [
+    {
+      "id": "current_only",
+      "inputs": {
+        "truncation_count": 5,
+        "selected_count": 2
+      },
+      "frozen": 0.4,
+      "reference": 0.4,
+      "result": "match",
+      "extra": {
+        "equation_16_delta_0": 0.4,
+        "equation_16_delta_4": 0.4
+      }
+    },
+    {
+      "id": "earlier_none_selected",
+      "inputs": {
+        "truncation_count": 5,
+        "selected_count": 2,
+        "carried_truncation_count": 3,
+        "carried_selected_count": 0
+      },
+      "frozen": 0.25,
+      "reference": null,
+      "reason": "No corresponding R input for a separate count of previous opportunities.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 0.4,
+        "equation_16_delta_4": 0.25
+      }
+    },
+    {
+      "id": "earlier_all_selected",
+      "inputs": {
+        "truncation_count": 5,
+        "selected_count": 2,
+        "carried_truncation_count": 3,
+        "carried_selected_count": 3
+      },
+      "frozen": 0.625,
+      "reference": null,
+      "reason": "No corresponding R input for a separate count of previous opportunities.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 0.4,
+        "equation_16_delta_4": 0.625
+      }
+    },
+    {
+      "id": "both_stages_mixed",
+      "inputs": {
+        "truncation_count": 5,
+        "selected_count": 2,
+        "carried_truncation_count": 4,
+        "carried_selected_count": 3
+      },
+      "frozen": 0.5555555555555556,
+      "reference": null,
+      "reason": "No corresponding R input for a separate count of previous opportunities.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 0.4,
+        "equation_16_delta_4": 0.4
+      }
+    },
+    {
+      "id": "one_current_observation",
+      "inputs": {
+        "truncation_count": 1,
+        "selected_count": 1,
+        "carried_truncation_count": 3,
+        "carried_selected_count": 1
+      },
+      "frozen": 0.5,
+      "reference": null,
+      "reason": "No corresponding R input for a separate count of previous opportunities.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 1.0,
+        "equation_16_delta_4": 1.0
+      }
+    },
+    {
+      "id": "earlier_only",
+      "inputs": {
+        "truncation_count": 0,
+        "selected_count": 0,
+        "carried_truncation_count": 3,
+        "carried_selected_count": 2
+      },
+      "frozen": 0.6666666666666666,
+      "reference": null,
+      "reason": "No corresponding R input for a separate count of previous opportunities.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 1.0,
+        "equation_16_delta_4": 1.0
+      }
+    },
+    {
+      "id": "never_selected",
+      "inputs": {
+        "truncation_count": 4,
+        "selected_count": 0
+      },
+      "frozen": 0.0,
+      "reference": 0.0,
+      "result": "match",
+      "extra": {
+        "equation_16_delta_0": 0.0,
+        "equation_16_delta_4": 1.0
+      }
+    },
+    {
+      "id": "always_selected",
+      "inputs": {
+        "truncation_count": 4,
+        "selected_count": 4
+      },
+      "frozen": 1.0,
+      "reference": 1.0,
+      "result": "match",
+      "extra": {
+        "equation_16_delta_0": 1.0,
+        "equation_16_delta_4": 1.0
+      }
+    },
+    {
+      "id": "no_observations",
+      "inputs": {
+        "truncation_count": 0,
+        "selected_count": 0
+      },
+      "frozen": 0.0,
+      "reference": null,
+      "reason": "No positive denominator for the R rejection fraction.",
+      "result": "not scored",
+      "extra": {
+        "equation_16_delta_0": 1.0,
+        "equation_16_delta_4": 1.0
+      }
+    }
+  ]
+}

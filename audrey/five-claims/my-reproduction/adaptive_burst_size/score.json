@@ -1,0 +1,56 @@
+{
+  "function": "adaptive_burst_size",
+  "matched": 0,
+  "scored": 0,
+  "not_scored": 9,
+  "rtol": 0,
+  "atol": 0,
+  "frozen_at": "2026-12-18T11:16:50",
+  "cases": [
+    {
+      "id": "one_feature",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "nine_features",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "same_product",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "below_half",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "above_half",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "empty_set",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "small_positive",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "tiny_alpha",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    },
+    {
+      "id": "large_set",
+      "result": "not scored",
+      "why": "the authors' code failed: ValueError: Frozen inputs omit the original feature count p. hinge ERROR object 'p' not found, logistic ERROR object 'p' not found"
+    }
+  ]
+}

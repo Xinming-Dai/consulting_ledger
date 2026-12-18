@@ -1,0 +1,7 @@
+{
+  "frozen_at": "2026-12-18T11:38:35",
+  "sha256": {
+    "implementation.py": "21a7a76424ebbf0ba784fab26d177d7b03de5e3f838ef5e44cb4abf6418c6794",
+    "cases.py": "82ff2ec27d3b44bd2cf5160ccf6323eb98b4166e1ec36ad8d6f8028c81ae5076"
+  }
+}

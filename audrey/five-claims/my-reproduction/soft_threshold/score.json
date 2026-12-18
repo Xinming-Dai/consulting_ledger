@@ -1,0 +1,45 @@
+{
+  "function": "soft_threshold",
+  "matched": 6,
+  "scored": 6,
+  "not_scored": 2,
+  "rtol": 1e-12,
+  "atol": 1e-14,
+  "frozen_at": "2026-12-18T11:37:20",
+  "cases": [
+    {
+      "id": "mixed_signs",
+      "result": "match"
+    },
+    {
+      "id": "exact_boundaries",
+      "result": "match"
+    },
+    {
+      "id": "zero_amount",
+      "result": "match"
+    },
+    {
+      "id": "all_below_threshold",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: At least one amount lies outside the range of absolute weights. No R rate supplies it."
+    },
+    {
+      "id": "near_both_boundaries",
+      "result": "match"
+    },
+    {
+      "id": "different_amounts_for_equal_weights",
+      "result": "not scored",
+      "why": "the authors' code failed: NotComparable: At least one amount lies outside the range of absolute weights. No R rate supplies it."
+    },
+    {
+      "id": "mixed_signs_and_amounts",
+      "result": "match"
+    },
+    {
+      "id": "repeated_common_amount",
+      "result": "match"
+    }
+  ]
+}

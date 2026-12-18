@@ -1,0 +1,277 @@
+{
+  "function": "soft_threshold",
+  "note": "Extra values are post-freeze checks outside the score.",
+  "reference": "Hinge and logistic R sources must agree for each reported reference value.",
+  "cases": [
+    {
+      "id": "mixed_signs",
+      "inputs": {
+        "w": [
+          -4.0,
+          -0.125,
+          0.0,
+          1.0,
+          2.75
+        ],
+        "g": 0.5
+      },
+      "frozen": [
+        -3.5,
+        0.0,
+        0.0,
+        0.5,
+        2.25
+      ],
+      "reference": [
+        -3.5,
+        0.0,
+        0.0,
+        0.4999999999999998,
+        2.25
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          -3.5,
+          0.0,
+          0.0,
+          0.5,
+          2.25
+        ]
+      }
+    },
+    {
+      "id": "exact_boundaries",
+      "inputs": {
+        "w": [
+          -1.25,
+          1.25
+        ],
+        "g": 1.25
+      },
+      "frozen": [
+        0.0,
+        0.0
+      ],
+      "reference": [
+        0.0,
+        0.0
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "zero_amount",
+      "inputs": {
+        "w": [
+          0.0,
+          -2.0,
+          3.5
+        ],
+        "g": 0.0
+      },
+      "frozen": [
+        0.0,
+        -2.0,
+        3.5
+      ],
+      "reference": [
+        0.0,
+        -2.0,
+        3.5
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          0.0,
+          -2.0,
+          3.5
+        ]
+      }
+    },
+    {
+      "id": "all_below_threshold",
+      "inputs": {
+        "w": [
+          -1.5,
+          0.0,
+          0.5
+        ],
+        "g": 2.0
+      },
+      "frozen": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": null,
+      "reason": "At least one amount lies outside the range of absolute weights. No R rate supplies it.",
+      "result": "not scored",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "near_both_boundaries",
+      "inputs": {
+        "w": [
+          -1.000001,
+          -0.999999,
+          0.999999,
+          1.000001
+        ],
+        "g": 1.0
+      },
+      "frozen": [
+        -9.999999999177334e-07,
+        0.0,
+        0.0,
+        9.999999999177334e-07
+      ],
+      "reference": [
+        -9.999999999177334e-07,
+        0.0,
+        0.0,
+        9.999999999177334e-07
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          -9.999999999177334e-07,
+          0.0,
+          0.0,
+          9.999999999177334e-07
+        ]
+      }
+    },
+    {
+      "id": "different_amounts_for_equal_weights",
+      "inputs": {
+        "w": [
+          2.0,
+          2.0,
+          2.0,
+          2.0
+        ],
+        "g": [
+          0.0,
+          0.5,
+          2.0,
+          2.5
+        ]
+      },
+      "frozen": [
+        2.0,
+        1.5,
+        0.0,
+        0.0
+      ],
+      "reference": null,
+      "reason": "At least one amount lies outside the range of absolute weights. No R rate supplies it.",
+      "result": "not scored",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          2.0,
+          1.5,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "mixed_signs_and_amounts",
+      "inputs": {
+        "w": [
+          -2.0,
+          3.0,
+          -0.5,
+          0.125,
+          0.0
+        ],
+        "g": [
+          0.5,
+          1.0,
+          0.5,
+          0.25,
+          0.0
+        ]
+      },
+      "frozen": [
+        -1.5,
+        2.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "reference": [
+        -1.5,
+        1.9999999999999998,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          -1.5,
+          2.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "repeated_common_amount",
+      "inputs": {
+        "w": [
+          -4.0,
+          -0.125,
+          0.0,
+          1.0,
+          2.75
+        ],
+        "g": [
+          0.5,
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ]
+      },
+      "frozen": [
+        -3.5,
+        0.0,
+        0.0,
+        0.5,
+        2.25
+      ],
+      "reference": [
+        -3.5,
+        0.0,
+        0.0,
+        0.4999999999999998,
+        2.25
+      ],
+      "result": "match",
+      "extra": {
+        "original_final_step_with_supplied_amounts": [
+          -3.5,
+          0.0,
+          0.0,
+          0.5,
+          2.25
+        ]
+      }
+    }
+  ]
+}
