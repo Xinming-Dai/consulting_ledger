@@ -1,0 +1,12 @@
+All 150 seed and method pairs are present once with four finite outcomes each.
+Verified the stabilized metrics from 4840 checkpoints across 50 seeds.
+The minimum error and minimum weight count shared a checkpoint in 34 of 50 seeds.
+No single checkpoint achieved both minima in 16 of 50 seeds.
+The final mean error was below both baselines in 48 of 50 seeds.
+Final mean minus minimum error averaged 2.7633 percentage points (range 0.9167 to 4.7500).
+The final mean exceeded the minimum error on 50 seeds.
+Comparison CSV results_dexter_hinge_50seeds.csv
+Compared by seed and method. Timing is excluded.
+Equal after CSV parsing: 600 / 600 values.
+Within 1e-10 percentage points: 600 / 600 values.
+Largest absolute difference: 0 percentage points.

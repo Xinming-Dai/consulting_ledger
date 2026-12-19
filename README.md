@@ -9,7 +9,7 @@ This repository compares two independent AI-assisted claim-ledger reproductions 
 | Contributor | AI workflow | Start here (TL;DR) |
 |---|---|---|
 | Mia | Ledger Lab and Claude Code, with documented coding-agent assistance | [mia/README.md](mia/README.md) |
-| Audrey | Ledger Lab and ChatGPT, with documented coding-agent assistance | [audrey/README.md](audrey/transfer-kit/START-HERE.md) |
+| Audrey | Ledger Lab and ChatGPT, with documented coding-agent assistance | [audrey/README.md](audrey/README.md) |
 
 ## Comparison
 

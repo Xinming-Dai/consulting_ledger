@@ -1,0 +1,35 @@
+Started 2026-12-19 20:38:32 UTC
+Authors' commit c80b634f695a6915f06b7ba254e7fcb1a093407d
+Input verification passed for all four SHA-256 digests.
+run_dexter.R SHA-256 f11df01aaf470aef90cadab3ed8ceced18bbfc0960306b9b29545ab0644f74da
+Applied stsgd_algorithm_hinge.R line 160 repair in memory.
+Seeds 1 through 50, 2 outer workers
+X_train 300 x 7751, X_valid 300 x 7751
+Labels -1 and +1, 150 each in both splits.
+Random generation Mersenne-Twister, Inversion, Rejection
+list(sgd = list(n_epoch = 20, eta = 0.1), truncated_grad = list(
+    n_epoch = 60, K = 5, eta = 0.01, gravity = 0.001), stabilized = list(
+    nK = 5, n_epoch = 20, beta_0 = 0.8, gamma = -9, theta = 0.02, 
+    K_0 = 20, pi_0 = 0.85, n_chain = 4))
+R version 4.4.1 (2024-06-14)
+Platform: aarch64-apple-darwin20
+Running under: macOS 27.2.1
+
+Matrix products: default
+BLAS:   /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRblas.0.dylib 
+LAPACK: /Library/Frameworks/R.framework/Versions/4.4-arm64/Resources/lib/libRlapack.dylib;  LAPACK version 3.12.0
+
+locale:
+[1] C.UTF-8/C.UTF-8/C.UTF-8/C/C.UTF-8/C.UTF-8
+
+time zone: America/New_York
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+other attached packages:
+[1] Matrix_1.7-0
+
+loaded via a namespace (and not attached):
+[1] compiler_4.4.1 grid_4.4.1     lattice_0.22-6

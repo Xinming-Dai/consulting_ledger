@@ -45,6 +45,8 @@ Our two agents’ ledger feedbacks were mostly consistent despite that the ledge
 
 ## Step 6: Conclusion
 
-Comments/thoughts on improvements above.
+Comments/thoughts on improvements above. Additionally, would it be possible to ask for explicit comparisons, at least for formulas, between the ledger and the paper? Perhaps this could reduce the number of at least the easily fixed errors?
 
-We conclude that AI can be an invaluable tool in checking the reproducibility of results. It seems that our agents (advanced expensive models) are very stable, whereas the ledgers are not. We think that the framework that the ledger offers is easy to use, well organized, and, provided the ledger results themselves are sufficiently accurate, very useful to someone who's interested in reproducing the results of a paper, and functionally also auditing or understanding the results.
+We were also wondering how stable the output is/can/should be. For example, Mia directly ran both the function reproduction and the experimental reproduction, whereas Audrey started with one function, then moved to the other four, then moved to the dexter reproduction. The file structure is quite different depending on what someone chooses when prompted during the reproduction step with their agent. Perhaps this flexibility is by design so that users can choose how to use the workflow? Or because of the wide variety of papers the method could apply to?
+
+We conclude that AI can be an invaluable tool in checking the reproducibility of results. It seems that our agents (advanced expensive models) are perhaps somewhat stable (based on only 2 outputs), whereas the ledgers are not. We think that the framework that the ledger offers is easy to use, well organized, and, provided the ledger results themselves are sufficiently accurate, very useful to someone who's interested in reproducing the results of a paper, and functionally also auditing or understanding the results.

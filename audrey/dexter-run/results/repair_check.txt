@@ -1,0 +1,5 @@
+Helper output for (3, 1, -2, -1) at 0.5: 1.5 0 -0.5 0 
+Original line 160: v_trunc <- as.vector(trunc$v_new) 
+Error: $ operator is invalid for atomic vectors 
+Replacement: v_trunc <- as.vector(trunc) 
+Verified identical values: 1.5 0 -0.5 0 
